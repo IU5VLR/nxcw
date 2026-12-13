@@ -103,6 +103,11 @@ h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.035em;line-height:1.03;marg
 .rivela{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rivela.vista{opacity:1;transform:none}
 
+.carte{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.carta{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.carta .ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#12d6a01a;color:var(--g);font-style:normal;font-size:20px;margin-bottom:14px}
+.carta h3{margin:0 0 8px;font-size:18px} .carta p{margin:0;color:var(--dim,#8a99a6);font-size:14.5px;line-height:1.55}
+@media(max-width:1000px){.carte{grid-template-columns:1fr 1fr}} @media(max-width:600px){.carte{grid-template-columns:1fr}}
 .numeri{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:150px}
 .numeri div{background:var(--bg2);padding:26px 24px}
 .numeri b{display:block;font:800 34px var(--sans);letter-spacing:-.03em;white-space:nowrap}
@@ -299,7 +304,17 @@ footer .marchio img{width:24px;height:24px}footer .marchio b{font-size:14px}
       <p data-t="b4p">Dal telefono o da un altro PC vedi, ascolti e trasmetti come se fossi in stazione. Anche in 4G/5G, senza app e senza VPN.</p>
       <ul class="punti" id="b4l"></ul></div>
     <div class="telefoni"><div class="foto"><img src="assets/img/telefono-qso.webp" width="700" height="1167" loading="lazy" alt="Remoto NXCW sul telefono: QSO con macro"></div>
-      <div class="foto"><img src="assets/img/telefono-rx.webp" width="700" height="1232" loading="lazy" alt="Remoto NXCW sul telefono: radio e QSO seguito"></div></div>
+      <div class="foto"><img src="assets/img/telefono-rx.webp" width="700" height="1086" loading="lazy" alt="Remoto NXCW sul telefono: radio e QSO seguito"></div></div>
+  </div>
+</div></section>
+
+<section id="altro" style="padding-top:10px"><div class="wrap">
+  <div class="rivela" style="max-width:760px"><div class="kick" data-t="k_piu">E in più</div><h2 data-t="h_piu">Tutto quello che serve in stazione.</h2></div>
+  <div class="carte rivela">
+    <div class="carta"><i class="ic">⛨</i><h3 data-t="c1h">Sicuro per costruzione</h3><p data-t="c1p"></p></div>
+    <div class="carta"><i class="ic">◎</i><h3 data-t="c2h">Bande adesso</h3><p data-t="c2p"></p></div>
+    <div class="carta"><i class="ic">⇄</i><h3 data-t="c3h">DX cluster</h3><p data-t="c3p"></p></div>
+    <div class="carta"><i class="ic">✉</i><h3 data-t="c4h">Scheda OM ed eQSL</h3><p data-t="c4p"></p></div>
   </div>
 </div></section>
 
@@ -374,11 +389,16 @@ const T = {
   dl:"Scarica",see:"Guardalo lavorare",n1:"due modi, stessa finestra",n2:"lingue dell'interfaccia",n3:"download dell'ultima versione",n3b:"si installa anche senza internet",n4:"skimmer dal vivo sulla mappa",
   k_how:"Come funziona",h_how:"Tutto quello che succede in banda, davanti a te.",l_how:"Queste sono schermate vere di NXCW, prese in stazione e dal telefono durante QSO veri.",
   b1k:"Trascrizione",b1h:"Sopra ogni parola, il Morse che ha sentito.",b1p:"Ogni passaggio ha la sua riga, con l'ora e chi trasmette. Più è luminoso, più NXCW è sicuro.",
-  b1l:["Nominativi in rosso, con il collegamento a QRZ.com","Parole incerte sottolineate, correzioni del dizionario segnate","Tasto destro su una parola per correggerla: la correzione serve all'addestramento"],
+  b1l:["Nominativi in rosso, con il collegamento a QRZ.com","Parole incerte sottolineate, parole corrette segnate","Tasto destro su una parola per correggerla, anche al volo"],
   b2k:"Banda",b2h:"Ogni stazione in banda, la sua riga.",b2p:"Lo scope della radio e il waterfall mostrano chi c'è; a sinistra NXCW tiene la lista delle stazioni, una per operatore.",
   b2l:["MULTI: tutta la banda insieme · SINGOLO: solo il QSO che segui","LARGO o STRETTO, come il filtro della radio","Clic sul waterfall: la radio va sulla stazione"],
   b3k:"QSO e mappa",b3h:"Chi trasmette, chi ascolta, e dove.",b3p:"NXCW capisce il QSO: chi chiama, i rapporti, nome e QTH, i saluti. La mappa mostra le due stazioni e gli skimmer che le sentono.",
   b3l:["Fasi del QSO accese mentre succedono: CQ, chiamata, RST, nome, saluti","Distanza, segnale e velocità di ciascuno","Skimmer RBN e PSK Reporter dal vivo, lobo stimato"],
+  k_piu:"E in più",h_piu:"Tutto quello che serve in stazione.",
+  c1h:"Sicuro per costruzione",c1p:"NXCW lavora in processi separati e sorvegliati: radio, decoder, finestra e servizi in rete. Se il cluster o un servizio esterno si blocca, il decoder non se ne accorge: un guardiano riavvia da solo il pezzo fermo, senza perdere il lavoro.",
+  c2h:"Bande adesso",c2p:"Quante stazioni CW sono in aria su ogni banda negli ultimi 15 minuti, dagli skimmer RBN. Un clic e la radio va dove c'è attività.",
+  c3h:"DX cluster",c3p:"Gli spot del cluster con NUOVO DXCC e NUOVA BANDA calcolati dal tuo log. Clic sullo spot e la radio è lì; dopo ogni QSO lo spot parte da solo (in contest lo spegni).",
+  c4h:"Scheda OM ed eQSL",c4p:"Foto, nome, licenza, QSL via, LoTW ed eQSL del corrispondente da HamQTH. La eQSL parte con un clic o dopo ogni QSO, e senza internet aspetta in coda.",
   b4k:"Remoto",b4h:"La tua stazione, in tasca.",b4p:"Dal telefono o da un altro PC vedi, ascolti e trasmetti come se fossi in stazione. Anche in 4G/5G, senza app e senza VPN.",
   b4l:["Audio della radio, waterfall e trascrizione dal vivo","Macro e campo TX: quello che scrivi parte mentre trasmetti","Un QR la prima volta, poi un'icona sul telefono"],
   k_gal:"Schermate",h_gal:"Guarda NXCW intero.",
@@ -397,11 +417,16 @@ const T = {
   dl:"Download",see:"Watch it work",n1:"two modes, one window",n2:"interface languages",n3:"downloads of the latest version",n3b:"installs even without internet",n4:"live skimmers on the map",
   k_how:"How it works",h_how:"Everything happening on the band, in front of you.",l_how:"These are real NXCW screenshots, taken at the station and on the phone during real QSOs.",
   b1k:"Transcript",b1h:"Above every word, the Morse it heard.",b1p:"Each over gets its own line, with time and who is sending. The brighter, the surer NXCW is.",
-  b1l:["Callsigns in red, linked to QRZ.com","Uncertain words underlined, dictionary fixes marked","Right-click a word to correct it: the fix feeds the training"],
+  b1l:["Callsigns in red, linked to QRZ.com","Uncertain words underlined, corrected words marked","Right-click a word to correct it, even on the fly"],
   b2k:"Band",b2h:"Every station on the band, its own line.",b2p:"The radio scope and waterfall show who's there; on the left NXCW keeps the station list, one per operator.",
   b2l:["MULTI: the whole band at once · SINGLE: just the QSO you follow","WIDE or NARROW, like the radio filter","Click the waterfall: the radio lands on the station"],
   b3k:"QSO & map",b3h:"Who sends, who listens, and where.",b3p:"NXCW understands the QSO: who calls, reports, name and QTH, goodbyes. The map shows both stations and the skimmers hearing them.",
   b3l:["QSO phases light up as they happen: CQ, call, RST, name, 73","Distance, signal and speed of each","Live RBN and PSK Reporter skimmers, estimated beam lobe"],
+  k_piu:"And more",h_piu:"Everything you need at the station.",
+  c1h:"Safe by design",c1p:"NXCW runs in separate, supervised processes: radio, decoder, window and network services. If the cluster or an outside service hangs, the decoder doesn't notice: a guardian restarts the stopped part on its own, without losing work.",
+  c2h:"Bands now",c2p:"How many CW stations are on the air on each band in the last 15 minutes, from RBN skimmers. One click and the radio goes where the activity is.",
+  c3h:"DX cluster",c3p:"Cluster spots with NEW DXCC and NEW BAND worked out from your log. Click a spot and the radio is there; after every QSO the spot goes out by itself (switch it off in contests).",
+  c4h:"OM card and eQSL",c4p:"Photo, name, licence year, QSL via, LoTW and eQSL of the other station from HamQTH. The eQSL goes out with one click or after every QSO, and waits in a queue without internet.",
   b4k:"Remote",b4h:"Your station, in your pocket.",b4p:"From your phone or another PC you see, hear and transmit as if you were at the station. Even on 4G/5G, no app, no VPN.",
   b4l:["Radio audio, waterfall and live transcript","Macros and TX field: what you type goes out while sending","A QR code once, then an icon on your phone"],
   k_gal:"Screenshots",h_gal:"See the whole of NXCW.",
