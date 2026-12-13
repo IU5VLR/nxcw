@@ -4,205 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NXCW — decoder CW neurale · Download</title>
-<meta name="description" content="NXCW: il decoder CW neurale che legge il Morse come un operatore esperto. Scarica l'ultima versione, il manuale e le note di rilascio.">
-<meta name="theme-color" content="#05080b">
+<meta name="description" content="NXCW: il decoder CW neurale che legge il Morse come un operatore. Scarica l'ultima versione, il manuale e le note di rilascio.">
+<meta name="theme-color" content="#080d11">
 <meta property="og:title" content="NXCW — decoder CW neurale">
-<meta property="og:description" content="Legge il Morse come un operatore esperto. Scarica l'ultima versione.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080b'/%3E%3Crect x='10' y='28' width='8' height='8' rx='4' fill='%2335f0c8'/%3E%3Crect x='22' y='28' width='22' height='8' rx='4' fill='%2335f0c8'/%3E%3Crect x='48' y='28' width='8' height='8' rx='4' fill='%2335f0c8'/%3E%3C/svg%3E">
+<meta property="og:description" content="Il Morse, letto come un operatore. Tutta la banda, insieme, in tempo reale.">
+<meta property="og:image" content="assets/img/stazione-qso.webp">
+<link rel="icon" href="assets/img/nxcw-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/nxcw-icon-512.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =====================================================================================================
-   NXCW — pagina di download (GitHub Pages). Un solo file, niente librerie.
-   Su GitHub Pages capisce DA SOLA il repository (utente.github.io/repo) e legge l'ultima release da GitHub:
-   versione, file per ogni sistema, manuale, leggimi, note e versioni precedenti. Non va mai aggiornata a mano.
-   Per usarla altrove: scrivi il repository in REPO qui sotto (es. "iu5vlr/nxcw").  Prova senza rete: ?demo=1
+   NXCW — pagina di download (GitHub Pages). Stessi colori, caratteri e logo dell'applicazione;
+   tutte le immagini sono schermate VERE di NXCW. Su GitHub Pages capisce da sola il repository
+   (utente.github.io/repo) e legge da GitHub l'ultima release: versione, file per sistema, manuale,
+   leggimi, note e versioni precedenti. Non va mai aggiornata a mano.   Prova senza rete: ?demo=1
    ===================================================================================================== */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-weight:100 900;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
 :root{
-  --bg:#05080b;--bg2:#0a1016;--card:#0d151c;--card2:#111c25;--line:#1a2833;--line2:#243745;
-  --ink:#e6f1f5;--dim:#8aa1ae;--dim2:#5d7381;
-  --teal:#35f0c8;--teal2:#14b8a6;--cyan:#67e8f9;--amber:#fbbf24;--rose:#fb7185;
-  --r:18px;--mono:ui-monospace,"JetBrains Mono","SF Mono","Cascadia Code",Menlo,Consolas,monospace;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#080d11;--bg2:#0b1116;--panel:#0f171d;--panel2:#131e25;--line:#1b2830;--line2:#26363f;
+  --ink:#e8f0f3;--dim:#8a9ba5;--dim2:#5b6c76;
+  --g:#12d6a0;--g2:#3dff8a;--g3:#0fa57c;--red:#f0525a;--amber:#f5b942;--blue:#4aa3ff;
+  --r:18px;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-::selection{background:#35f0c855}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+::selection{background:#12d6a055}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
 
-/* ---------- barra ---------- */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.su{background:#05080bcc;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.14em}
-.logo i{display:flex;gap:3px}.logo i b{height:6px;border-radius:3px;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+/* ---------------------------------------------------------------- barra */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+nav.su{background:#080d11d9;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.marchio{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marchio img{width:36px;height:36px;filter:drop-shadow(0 0 10px #12d6a055)}
+.marchio b{font:700 19px var(--mono);letter-spacing:.42em;color:var(--g);text-shadow:0 0 18px #12d6a066}
 nav .sp{flex:1}
 nav a.l{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
 nav a.l:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--dim);font:600 12px var(--sans);padding:6px 10px;cursor:pointer}
-.lang button.on{background:var(--card2);color:var(--ink)}
-.gh{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
-.gh:hover{border-color:var(--teal);background:#35f0c810}
-@media(max-width:760px){nav a.l{display:none}}
+.lang{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}
+.lang button{background:none;border:0;color:var(--dim);font:600 12px var(--mono);padding:7px 10px;cursor:pointer}
+.lang button.on{background:#12d6a01f;color:var(--g)}
+.gh{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:8px 14px;font:600 13px var(--sans);text-decoration:none;transition:border-color .2s}
+.gh:hover{border-color:var(--g)}
+@media(max-width:820px){nav a.l{display:none}.marchio b{letter-spacing:.28em}}
 
-/* ---------- apertura con waterfall vivo ---------- */
-header{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;isolation:isolate;overflow:hidden}
-#wf{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.72}
-header:after{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(1100px 600px at 20% 35%,#05080bf2 25%,#05080baa 55%,transparent 85%),
-  linear-gradient(180deg,#05080b 0%,transparent 18%,transparent 70%,#05080b 100%)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-@media(max-width:960px){.hero{grid-template-columns:1fr}}
-.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:#0d151caa;border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;color:var(--dim);text-decoration:none;backdrop-filter:blur(6px)}
-.pill b{background:var(--teal);color:#032019;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.06em}
-.pill:hover{border-color:var(--teal)}
-h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:22px 0 18px;font-weight:850}
-h1 .g{background:linear-gradient(100deg,var(--teal) 0%,var(--cyan) 45%,#a5f3fc 70%,var(--teal) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:luce 7s linear infinite}
-@keyframes luce{to{background-position:-200% 0}}
-.sub{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:560px;margin:0 0 34px}
+/* ---------------------------------------------------------------- apertura */
+header{position:relative;padding:136px 0 40px;isolation:isolate;overflow:hidden}
+#wf{position:absolute;left:0;right:0;top:0;height:780px;width:100%;z-index:-2;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%)}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 520px at 50% 18%,#080d11 30%,#080d11cc 55%,transparent 80%)}
+.testa{text-align:center;max-width:920px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:#0f171dcc;border-radius:999px;padding:6px 16px 6px 7px;font:500 13px var(--mono);color:var(--dim);text-decoration:none;backdrop-filter:blur(6px);transition:border-color .2s}
+.pill b{background:var(--g);color:#03140f;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.08em}
+.pill:hover{border-color:var(--g)}
+h1{font-size:clamp(46px,7.6vw,100px);line-height:.96;letter-spacing:-.045em;margin:24px 0 20px;font-weight:850}
+h1 em{font-style:normal;background:linear-gradient(95deg,var(--g) 0%,var(--g2) 40%,#b8ffd9 60%,var(--g) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:luce 8s linear infinite}
+@keyframes luce{to{background-position:-220% 0}}
+.sub{font-size:clamp(17px,1.7vw,21px);color:var(--dim);max-width:700px;margin:0 auto 34px}
 .sub b{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:14px;padding:17px 26px;font:700 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .25s,background .2s}
-.btn:active{transform:translateY(1px) scale(.99)}
-.btn.p{background:linear-gradient(135deg,var(--teal),#22d3ee);color:#03140f;box-shadow:0 10px 40px -8px #35f0c888,inset 0 1px 0 #ffffff66}
-.btn.p:hover{box-shadow:0 14px 56px -6px #35f0c8aa,inset 0 1px 0 #ffffff66;transform:translateY(-1px)}
-.btn.p small{display:block;font-weight:600;font-size:12px;opacity:.7;margin-top:1px}
-.btn.s{background:#0d151ccc;color:var(--ink);border:1px solid var(--line2)}
-.btn.s:hover{border-color:var(--teal)}
-.btn svg{flex:none}
-.meta{margin-top:18px;font-size:13px;color:var(--dim2);font-family:var(--mono)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:14px;padding:16px 26px;font:700 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .25s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:linear-gradient(135deg,var(--g2),var(--g) 55%,var(--g3));color:#02140d;box-shadow:0 12px 44px -10px #12d6a0aa,inset 0 1px 0 #ffffff66}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 18px 60px -8px #12d6a0cc,inset 0 1px 0 #ffffff66}
+.btn.p small{display:block;font:600 12px var(--mono);opacity:.72;margin-top:1px;text-align:left}
+.btn.s{background:var(--panel);color:var(--ink);border:1px solid var(--line2)}
+.btn.s:hover{border-color:var(--g)}
+.meta{margin-top:18px;font:500 13px var(--mono);color:var(--dim2)}
 .meta a{color:var(--dim)}
 
-/* terminale del decoder */
-.term{border:1px solid var(--line2);background:linear-gradient(180deg,#0b131acc,#070c10ee);border-radius:var(--r);box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff06 inset;overflow:hidden;backdrop-filter:blur(8px)}
-.term .tb{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.term .tb i{width:11px;height:11px;border-radius:50%;background:#26343f}
-.term .tb span{margin-left:8px;font:600 12px var(--mono);color:var(--dim2);letter-spacing:.08em}
-.term .tb em{margin-left:auto;font:600 11px var(--mono);color:var(--teal);display:flex;align-items:center;gap:6px;font-style:normal}
-.term .tb em:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulsa 1.2s ease-in-out infinite}
-@keyframes pulsa{50%{opacity:.25}}
-.righe{padding:14px 16px 18px;font:500 14px/1.9 var(--mono);min-height:262px}
-.riga{display:grid;grid-template-columns:64px 74px 1fr;gap:10px;align-items:baseline;white-space:nowrap;overflow:hidden}
-.riga .f{color:var(--dim2)}.riga .c{color:var(--amber);font-weight:700}
-.riga .t{color:var(--ink);overflow:hidden;text-overflow:ellipsis}
-.riga .t .k{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:pulsa .9s steps(1) infinite}
-.riga.nuova{animation:entra .5s ease}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}}
-.scala{display:flex;justify-content:space-between;padding:0 16px 12px;font:500 11px var(--mono);color:var(--dim2)}
+/* scena con le schermate vere */
+.scena{position:relative;margin:70px auto 0;max-width:1180px;perspective:1800px}
+.finestra{position:relative;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);overflow:hidden;
+  box-shadow:0 60px 140px -40px #000,0 0 0 1px #ffffff08 inset,0 0 120px -40px #12d6a066;
+  transform:rotateX(var(--rx,16deg)) scale(var(--sc,.94));transform-origin:50% 0;transition:transform .08s linear;will-change:transform}
+.finestra .barra{display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;background:#0d151b;border-bottom:1px solid var(--line)}
+.finestra .barra img{width:18px;height:18px}
+.finestra .barra span{font:600 12px var(--sans);color:var(--dim)}
+.finestra .barra i{margin-left:auto;display:flex;gap:14px}.finestra .barra i b{width:11px;height:2px;background:var(--dim2)}
+.scena:before{content:"";position:absolute;inset:8% 6% -6%;background:radial-gradient(closest-side,#12d6a040,transparent);filter:blur(40px);z-index:-1}
+.volante{position:absolute;border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 90px -30px #000,0 0 0 1px #ffffff08 inset;background:var(--panel)}
+.volante.tel{width:min(19%,220px);right:-2%;bottom:-20%;border-radius:34px;border:8px solid #11181d;box-shadow:0 50px 100px -30px #000,0 0 0 1px #2c3b44}
+.volante.radio{width:min(23%,250px);left:-3%;bottom:-8%}
+@media(max-width:760px){.volante.tel{display:none}.scena{margin-top:44px}.finestra{transform:none!important}}
 
-/* ---------- sezioni ---------- */
-section{padding:110px 0;position:relative}
-.kick{font:700 12px var(--mono);letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
-h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.03em;line-height:1.04;margin:12px 0 16px;font-weight:800}
-.lead{color:var(--dim);font-size:18px;max-width:640px;margin:0}
-.rivela{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* ---------------------------------------------------------------- sezioni */
+section{padding:120px 0;position:relative}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--g);text-transform:uppercase}
+h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.035em;line-height:1.03;margin:12px 0 16px;font-weight:820}
+.lead{color:var(--dim);font-size:18px;max-width:660px;margin:0}
+.rivela{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rivela.vista{opacity:1;transform:none}
 
-/* numeri */
-.numeri{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-40px;position:relative;z-index:2}
+.numeri{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:150px}
 .numeri div{background:var(--bg2);padding:26px 24px}
-.numeri b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800}
+.numeri b{display:block;font:800 34px var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.numeri b small{font:600 14px var(--mono);color:var(--g);margin-left:6px;letter-spacing:0}
 .numeri span{color:var(--dim);font-size:14px}
-@media(max-width:760px){.numeri{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.numeri{grid-template-columns:1fr 1fr;margin-top:70px}.numeri b{font-size:26px}.numeri div{padding:20px 16px}}
 
-/* sistemi */
+/* blocchi funzione: testo + schermata vera */
+.blocco{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center;margin-top:110px}
+.blocco.rov{grid-template-columns:1.15fr .85fr}.blocco.rov .tx{order:2}
+@media(max-width:960px){.blocco,.blocco.rov{grid-template-columns:1fr;gap:28px}.blocco.rov .tx{order:0}}
+.blocco h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.1;margin:10px 0 14px}
+.blocco p{color:var(--dim);font-size:17px;margin:0 0 18px}
+.punti{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.punti li{display:flex;gap:12px;color:#c4d2d9;font-size:15.5px}
+.punti li:before{content:"";flex:none;width:18px;height:6px;margin-top:9px;border-radius:3px;background:var(--g);box-shadow:0 0 10px #12d6a088}
+.punti li:nth-child(2):before{width:6px}.punti li:nth-child(3):before{width:12px;background:var(--red);box-shadow:0 0 10px #f0525a88}
+.foto{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--panel);box-shadow:0 40px 100px -40px #000,0 0 0 1px #ffffff06 inset}
+.foto img{width:100%;height:auto}
+.foto.lucida:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff0d 50%,transparent 60%);transform:translateX(-100%);transition:transform 1.2s}
+.foto.lucida:hover:after{transform:translateX(100%)}
+.pila{display:grid;gap:16px}
+.telefoni{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+.telefoni .foto{width:46%;max-width:300px;border-radius:34px;border:8px solid #11181d;box-shadow:0 50px 100px -40px #000,0 0 0 1px #2c3b44}
+.telefoni .foto:nth-child(2){margin-top:60px}
+.etichetta{position:absolute;left:14px;top:14px;font:700 11px var(--mono);letter-spacing:.12em;color:#03140f;background:var(--g);padding:4px 8px;border-radius:6px}
+
+/* galleria */
+.schede{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 22px}
+.schede button{all:unset;cursor:pointer;font:600 13px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:10px;padding:9px 14px;background:var(--panel);transition:all .2s}
+.schede button:hover{color:var(--ink)}
+.schede button.on{color:var(--g);border-color:var(--g);background:#12d6a014}
+.galleria{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);box-shadow:0 60px 140px -50px #000}
+.galleria img{width:100%;transition:opacity .45s}
+.galleria .tel{display:flex;justify-content:center;gap:30px;padding:30px;background:radial-gradient(600px 300px at 50% 40%,#12d6a018,transparent)}
+.galleria .tel img{width:min(42%,320px);border-radius:30px;border:7px solid #11181d;box-shadow:0 40px 80px -30px #000}
+.didascalia{font:500 13px var(--mono);color:var(--dim2);margin-top:14px}
+
+/* download */
 .os{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
 @media(max-width:900px){.os{grid-template-columns:1fr}}
-.oc{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .3s,transform .3s}
+.oc{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s,transform .3s}
 .oc:hover{border-color:var(--line2);transform:translateY(-3px)}
-.oc.tuo{border-color:#35f0c866;box-shadow:0 0 0 1px #35f0c822 inset,0 30px 60px -30px #35f0c844}
-.oc.tuo:before{content:attr(data-tuo);position:absolute;top:16px;right:16px;font:700 10px var(--mono);letter-spacing:.14em;color:#03140f;background:var(--teal);padding:4px 8px;border-radius:6px}
-.oc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2)}
-.oc h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.oc.tuo{border-color:#12d6a077;box-shadow:0 0 0 1px #12d6a022 inset,0 30px 70px -34px #12d6a055}
+.oc.tuo:before{content:attr(data-tuo);position:absolute;top:18px;right:18px;font:700 10px var(--mono);letter-spacing:.14em;color:#03140f;background:var(--g);padding:4px 8px;border-radius:6px}
+.oc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2)}
+.oc h3{margin:0;font-size:22px}
 .oc p{margin:0;color:var(--dim);font-size:14px}
 .oc .files{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .file{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#ffffff05;border:1px solid var(--line);text-decoration:none;transition:background .2s,border-color .2s}
-.file:hover{background:#35f0c80d;border-color:#35f0c855}
+.file:hover{background:#12d6a010;border-color:#12d6a066}
 .file .n{flex:1;min-width:0;font:600 13px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file .d{font:500 12px var(--mono);color:var(--dim2);white-space:nowrap}
-.file svg{color:var(--teal);flex:none}
+.file svg{color:var(--g);flex:none}
 .presto{font:600 13px var(--mono);color:var(--dim2);border:1px dashed var(--line2);border-radius:12px;padding:14px;text-align:center;margin-top:auto}
 
-/* documenti */
 .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
 @media(max-width:900px){.docs{grid-template-columns:1fr}}
-.doc{display:flex;gap:18px;align-items:flex-start;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .25s,transform .25s}
-.doc:hover{border-color:var(--teal);transform:translateY(-3px)}
-.doc .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#35f0c822,#67e8f911);border:1px solid #35f0c833;color:var(--teal)}
+.doc{display:flex;gap:18px;align-items:flex-start;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:border-color .25s,transform .25s}
+.doc:hover{border-color:var(--g);transform:translateY(-3px)}
+.doc .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#12d6a014;border:1px solid #12d6a040;color:var(--g)}
 .doc h4{margin:2px 0 4px;font-size:17px}.doc p{margin:0;color:var(--dim);font-size:14px}
-.doc .fr{margin-left:auto;color:var(--dim2);transition:transform .25s,color .25s}.doc:hover .fr{transform:translateX(4px);color:var(--teal)}
+.doc .fr{margin-left:auto;color:var(--dim2);transition:transform .25s,color .25s}.doc:hover .fr{transform:translateX(4px);color:var(--g)}
 
-/* funzioni */
-.funz{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:46px}
-@media(max-width:900px){.funz{grid-template-columns:1fr}}
-.fz{background:var(--bg2);padding:30px;position:relative;overflow:hidden}
-.fz:after{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;background:radial-gradient(circle,#35f0c814,transparent 70%);opacity:0;transition:opacity .4s}
-.fz:hover:after{opacity:1}
-.fz .ic{color:var(--teal);margin-bottom:16px}
-.fz h4{margin:0 0 6px;font-size:18px}.fz p{margin:0;color:var(--dim);font-size:15px}
-
-/* note di rilascio */
-.note{margin-top:40px;display:grid;grid-template-columns:280px 1fr;gap:26px}
+.note{margin-top:40px;display:grid;grid-template-columns:270px 1fr;gap:26px}
 @media(max-width:900px){.note{grid-template-columns:1fr}}
-.vers{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;padding-right:4px}
+.vers{display:flex;flex-direction:column;gap:6px;max-height:540px;overflow:auto}
 .vers button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid transparent;font:600 14px var(--mono);color:var(--dim)}
-.vers button:hover{background:var(--card)}
-.vers button.on{background:var(--card);border-color:var(--line2);color:var(--ink)}
+.vers button:hover{background:var(--panel)}
+.vers button.on{background:var(--panel);border-color:var(--line2);color:var(--ink)}
 .vers button small{font-weight:500;color:var(--dim2);font-size:11px}
-.vers .tag{font-size:10px;padding:2px 6px;border-radius:5px;background:#35f0c822;color:var(--teal);letter-spacing:.06em}
-.vers .tag.pre{background:#fbbf2422;color:var(--amber)}
-.corpo{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:30px 34px;min-height:300px}
+.vers .tag{font-size:10px;padding:2px 6px;border-radius:5px;background:#12d6a022;color:var(--g);letter-spacing:.06em}
+.vers .tag.pre{background:#f5b94222;color:var(--amber)}
+.corpo{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:30px 34px;min-height:300px}
 .corpo h3{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}
 .corpo .q{color:var(--dim2);font:500 13px var(--mono);margin-bottom:20px}
-.md{color:#c9d8df;font-size:15.5px}
-.md h1,.md h2,.md h3,.md h4{color:var(--ink);letter-spacing:-.01em;margin:22px 0 8px;font-size:18px}
-.md ul{padding-left:20px}.md li{margin:4px 0}.md li::marker{color:var(--teal)}
+.md{color:#c4d2d9;font-size:15.5px}
+.md h4{color:var(--ink);margin:22px 0 8px;font-size:18px}
+.md ul{padding-left:20px}.md li{margin:4px 0}.md li::marker{color:var(--g)}
 .md code{font-family:var(--mono);font-size:.88em;background:#ffffff0d;border:1px solid var(--line);padding:1px 6px;border-radius:6px}
-.md pre{background:#05080b;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
-.md pre code{border:0;background:none;padding:0}
-.md a{color:var(--cyan)}
-.md blockquote{margin:0;padding:4px 16px;border-left:3px solid var(--teal);color:var(--dim)}
+.md pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.md a{color:var(--g)}
+.md blockquote{margin:0;padding:4px 16px;border-left:3px solid var(--g);color:var(--dim)}
 .corpo .tutti{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .corpo .tutti a{font:600 12px var(--mono);text-decoration:none;color:var(--dim);border:1px solid var(--line2);border-radius:8px;padding:7px 10px}
-.corpo .tutti a:hover{color:var(--teal);border-color:var(--teal)}
+.corpo .tutti a:hover{color:var(--g);border-color:var(--g)}
 
-/* requisiti + sicurezza */
 .due{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
 @media(max-width:900px){.due{grid-template-columns:1fr}}
-.box{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:30px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:30px}
 .box h4{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
 .box ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.box li{display:flex;gap:10px;color:var(--dim);font-size:15px}.box li:before{content:"·−";font:700 13px var(--mono);color:var(--teal);flex:none;padding-top:2px}
-.sha{font:500 12px var(--mono);color:var(--dim);word-break:break-all;background:#05080b;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
-.copia{all:unset;cursor:pointer;font:600 12px var(--mono);color:var(--teal);margin-top:8px;display:inline-block}
+.box li{display:flex;gap:10px;color:var(--dim);font-size:15px}.box li:before{content:"·−";font:700 13px var(--mono);color:var(--g);flex:none;padding-top:2px}
+.sha{font:500 12px var(--mono);color:var(--dim);word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.copia{all:unset;cursor:pointer;font:600 12px var(--mono);color:var(--g);margin-top:8px;display:inline-block}
 
-/* chiusura */
-.fine{text-align:center;padding:130px 0 120px;overflow:hidden}
-.fine h2{font-size:clamp(40px,6vw,76px)}
+.fine{text-align:center;padding:140px 0 120px;overflow:hidden}
+.sigillo{width:200px;height:200px;margin:0 auto 26px;position:relative}
+.sigillo img{position:absolute;inset:0;width:100%;height:100%}
+.sigillo .giro{animation:gira 40s linear infinite;opacity:.9}
+.sigillo .cuore{inset:28%;width:44%;height:44%;filter:drop-shadow(0 0 24px #12d6a088)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.fine h2{font-size:clamp(40px,6vw,78px)}
 .morse{display:flex;justify-content:center;gap:7px;margin:30px 0 40px;flex-wrap:wrap}
-.morse b{height:10px;border-radius:5px;background:var(--line2);transition:background .2s,box-shadow .2s}
-.morse b.on{background:var(--teal);box-shadow:0 0 18px var(--teal)}
-.morse i{width:18px}
+.morse b{height:10px;border-radius:5px;background:var(--line2);transition:background .15s,box-shadow .15s}
+.morse b.on{background:var(--g);box-shadow:0 0 18px var(--g)}
+.morse i{width:16px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim2);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ink)}
+footer .marchio img{width:24px;height:24px}footer .marchio b{font-size:14px}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--card2);border:1px solid var(--teal);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:14px;transition:all .3s;z-index:99;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--panel2);border:1px solid var(--g);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:14px;transition:all .3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.errore{border:1px solid #fb718555;background:#fb71850d;color:#fecdd3;border-radius:12px;padding:14px 18px;font-size:14px;margin-top:20px}
+.errore{border:1px solid #f0525a55;background:#f0525a0d;color:#ffd0d3;border-radius:12px;padding:14px 18px;font-size:14px;margin-top:20px}
 .sk{display:inline-block;min-width:80px;height:1em;border-radius:6px;background:linear-gradient(90deg,#ffffff08,#ffffff14,#ffffff08);background-size:200% 100%;animation:sk 1.4s infinite;vertical-align:-2px}
 @keyframes sk{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rivela{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rivela{opacity:1;transform:none}.finestra{transform:none}}
 </style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top"><i><b style="width:6px"></b><b style="width:18px"></b><b style="width:6px"></b></i>NXCW</a>
+  <a class="marchio" href="#top"><img src="assets/img/nxcw-icon.svg" alt="NXCW"><b>NXCW</b></a>
   <span class="sp"></span>
+  <a class="l" href="#come" data-t="nav_how">Come funziona</a>
+  <a class="l" href="#galleria" data-t="nav_gal">Schermate</a>
   <a class="l" href="#scarica" data-t="nav_dl">Scarica</a>
-  <a class="l" href="#documenti" data-t="nav_docs">Manuale</a>
   <a class="l" href="#novita" data-t="nav_news">Novità</a>
   <div class="lang"><button data-l="it">IT</button><button data-l="en">EN</button></div>
   <a class="gh" id="ghlink" href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span id="stelle">GitHub</span></a>
@@ -210,31 +238,77 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <header id="top">
   <canvas id="wf" aria-hidden="true"></canvas>
-  <div class="wrap hero">
-    <div>
-      <a class="pill" href="#novita" id="pill"><b data-t="new">NUOVO</b><span id="pilltxt"><span class="sk"></span></span></a>
-      <h1><span data-t="h1a">Il Morse,</span><br><span class="g" data-t="h1b">letto come un operatore.</span></h1>
-      <p class="sub" data-t="sub" data-html>NXCW ascolta la banda e trascrive <b>ogni stazione insieme</b>, in tempo reale, con una rete neurale addestrata su migliaia di ore di CW vero. Anche con QRM, QSB e manipolatori storti.</p>
+  <div class="wrap">
+    <div class="testa">
+      <a class="pill" href="#novita"><b data-t="new">NUOVO</b><span id="pilltxt"><span class="sk"></span></span></a>
+      <h1><span data-t="h1a">Il Morse,</span><br><em data-t="h1b">letto come un operatore.</em></h1>
+      <p class="sub" data-t="sub">NXCW ascolta la banda e trascrive <b>ogni stazione insieme</b>, in tempo reale, con una rete neurale addestrata su CW vero. Sopra ogni parola, il codice che ha sentito.</p>
       <div class="cta">
         <a class="btn p" id="big" href="#scarica"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg><span><span id="bigtxt" data-t="dl">Scarica</span><small id="bigsub"><span class="sk"></span></small></span></a>
-        <a class="btn s" href="#documenti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-t="manual">Manuale</span></a>
+        <a class="btn s" href="#come"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg><span data-t="see">Guardalo lavorare</span></a>
       </div>
       <div class="meta" id="meta"><span class="sk" style="min-width:260px"></span></div>
     </div>
-    <div class="term rivela" aria-hidden="true">
-      <div class="tb"><i></i><i></i><i></i><span>NXCW · 7.020 MHz</span><em>LIVE</em></div>
-      <div class="righe" id="righe"></div>
-      <div class="scala"><span>400 Hz</span><span>600</span><span>800</span><span>1000 Hz</span></div>
+    <div class="scena">
+      <div class="finestra" id="finestra">
+        <div class="barra"><img src="assets/img/nxcw-icon.svg" alt=""><span>NXCW</span><i><b></b><b></b><b></b></i></div>
+        <img src="assets/img/stazione-qso.webp" width="1920" height="865" alt="NXCW in stazione: QSO seguito IU0PWT – IV3/IT9Y, trascrizione con il codice Morse sopra ogni parola e mappa del QSO" fetchpriority="high">
+      </div>
+      <div class="volante tel rivela"><img src="assets/img/telefono-qso.webp" width="700" height="1167" alt="NXCW remoto sul telefono durante un QSO"></div>
     </div>
   </div>
 </header>
 
 <div class="wrap"><div class="numeri rivela">
-  <div><b id="n1">16</b><span data-t="n1">canali decodificati insieme</span></div>
-  <div><b>5–60</b><span data-t="n2">parole al minuto</span></div>
-  <div><b id="n3">—</b><span data-t="n3">download dell'ultima versione</span></div>
-  <div><b>100%</b><span data-t="n4">sul tuo PC, nessun cloud</span></div>
+  <div><b>CW <small>+ RTTY</small></b><span data-t="n1">due modi, stessa finestra</span></div>
+  <div><b>10</b><span data-t="n2">lingue dell'interfaccia</span></div>
+  <div><b id="n3">—</b><span id="n3t" data-t="n3">download dell'ultima versione</span></div>
+  <div><b>RBN <small>+ PSK</small></b><span data-t="n4">skimmer dal vivo sulla mappa</span></div>
 </div></div>
+
+<section id="come" style="padding-top:110px"><div class="wrap">
+  <div class="rivela" style="max-width:760px"><div class="kick" data-t="k_how">Come funziona</div>
+  <h2 data-t="h_how">Tutto quello che succede in banda, davanti a te.</h2>
+  <p class="lead" data-t="l_how">Queste sono schermate vere di NXCW, prese in stazione e dal telefono durante QSO veri.</p></div>
+
+  <div class="blocco rivela">
+    <div class="tx"><div class="kick" data-t="b1k">Trascrizione</div><h3 data-t="b1h">Sopra ogni parola, il Morse che ha sentito.</h3>
+      <p data-t="b1p">Ogni passaggio ha la sua riga, con l'ora e chi trasmette. Più è luminoso, più NXCW è sicuro.</p>
+      <ul class="punti" id="b1l"></ul></div>
+    <div class="foto lucida"><img src="assets/img/trascrizione.webp" width="1048" height="430" loading="lazy" alt="Trascrizione di NXCW con il codice Morse sopra le parole"></div>
+  </div>
+
+  <div class="blocco rov rivela">
+    <div class="tx"><div class="kick" data-t="b2k">Banda</div><h3 data-t="b2h">Ogni stazione in banda, la sua riga.</h3>
+      <p data-t="b2p">Lo scope della radio e il waterfall mostrano chi c'è; a sinistra NXCW tiene la lista delle stazioni, una per operatore.</p>
+      <ul class="punti" id="b2l"></ul></div>
+    <div class="pila"><div class="foto lucida"><img src="assets/img/scope.webp" width="1050" height="197" loading="lazy" alt="Scope della banda con waterfall in NXCW"></div>
+      <div class="foto lucida" style="max-width:420px"><img src="assets/img/stazioni.webp" width="374" height="190" loading="lazy" alt="Stazioni in banda in NXCW"></div></div>
+  </div>
+
+  <div class="blocco rivela">
+    <div class="tx"><div class="kick" data-t="b3k">QSO e mappa</div><h3 data-t="b3h">Chi trasmette, chi ascolta, e dove.</h3>
+      <p data-t="b3p">NXCW capisce il QSO: chi chiama, i rapporti, nome e QTH, i saluti. La mappa mostra le due stazioni e gli skimmer che le sentono.</p>
+      <ul class="punti" id="b3l"></ul></div>
+    <div class="pila"><div class="foto lucida"><img src="assets/img/qso-seguito.webp" width="1050" height="207" loading="lazy" alt="QSO seguito in NXCW"></div>
+      <div class="foto lucida" style="max-width:340px;justify-self:end"><img src="assets/img/mappa.webp" width="425" height="545" loading="lazy" alt="Mappa del QSO in NXCW"></div></div>
+  </div>
+
+  <div class="blocco rov rivela">
+    <div class="tx"><div class="kick" data-t="b4k">Remoto</div><h3 data-t="b4h">La tua stazione, in tasca.</h3>
+      <p data-t="b4p">Dal telefono o da un altro PC vedi, ascolti e trasmetti come se fossi in stazione. Anche in 4G/5G, senza app e senza VPN.</p>
+      <ul class="punti" id="b4l"></ul></div>
+    <div class="telefoni"><div class="foto"><img src="assets/img/telefono-qso.webp" width="700" height="1167" loading="lazy" alt="Remoto NXCW sul telefono: QSO con macro"></div>
+      <div class="foto"><img src="assets/img/telefono-rx.webp" width="700" height="1232" loading="lazy" alt="Remoto NXCW sul telefono: radio e QSO seguito"></div></div>
+  </div>
+</div></section>
+
+<section id="galleria" style="padding-top:20px"><div class="wrap">
+  <div class="rivela"><div class="kick" data-t="k_gal">Schermate</div><h2 data-t="h_gal">Guarda NXCW intero.</h2></div>
+  <div class="schede" id="schede"></div>
+  <div class="galleria rivela" id="gal"></div>
+  <div class="didascalia" id="didas"></div>
+</div></section>
 
 <section id="scarica"><div class="wrap">
   <div class="rivela"><div class="kick" data-t="k_dl">Download</div>
@@ -250,12 +324,6 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="docs" id="docs"></div>
 </div></section>
 
-<section style="padding-top:40px"><div class="wrap">
-  <div class="rivela"><div class="kick" data-t="k_f">Perché NXCW</div>
-  <h2 data-t="h_f">Fatto da un OM, per chi fa radio.</h2></div>
-  <div class="funz rivela" id="funz"></div>
-</div></section>
-
 <section id="novita" style="padding-top:40px"><div class="wrap">
   <div class="rivela"><div class="kick" data-t="k_n">Note di rilascio</div>
   <h2 data-t="h_n">Cosa c'è di nuovo.</h2></div>
@@ -264,30 +332,30 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section style="padding-top:40px"><div class="wrap">
   <div class="due rivela">
-    <div class="box"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="req">Requisiti</span></h4><ul id="req"></ul></div>
-    <div class="box"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="sec">Verifica il file</span></h4>
-      <p style="margin:0;color:var(--dim);font-size:15px" data-t="sec_t">Il file è firmato e pubblicato solo qui. Per controllare che sia integro, confronta la sua impronta SHA-256:</p>
+    <div class="box"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="req">Requisiti</span></h4><ul id="req"></ul></div>
+    <div class="box"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="sec">Verifica il file</span></h4>
+      <p style="margin:0;color:var(--dim);font-size:15px" data-t="sec_t">Il file è pubblicato solo qui. Per controllare che sia integro, confronta la sua impronta SHA-256:</p>
       <div class="sha" id="sha">—</div><button class="copia" id="copiasha" data-t="copy">Copia comando di verifica</button></div>
   </div>
 </div></section>
 
 <section class="fine"><div class="wrap rivela">
+  <div class="sigillo"><img class="giro" src="assets/img/nxcw-sigillo-colore.svg" alt=""><img class="cuore" src="assets/img/nxcw-icon.svg" alt="NXCW"></div>
   <div class="kick">73 · SK</div>
   <h2 data-t="h_end">Accendi la radio.<br>Al resto pensa NXCW.</h2>
-  <div class="morse" id="morse" aria-label="CQ"></div>
+  <div class="morse" id="morse" aria-label="CQ CQ"></div>
   <a class="btn p" href="#scarica"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg><span id="fine_dl" data-t="dl_latest">Scarica l'ultima versione</span></a>
 </div></section>
 
 <footer><div class="wrap">
-  <div>© <span id="anno"></span> NXCW · IU5VLR · <span data-t="made">fatto a Certaldo, Toscana</span></div>
-  <div style="display:flex;gap:20px"><a id="f_rel" href="#">Releases</a><a id="f_iss" href="#">Issues</a><a id="f_src" href="#" data-t="source">Sorgenti</a></div>
+  <div style="display:flex;align-items:center;gap:14px"><a class="marchio" href="#top"><img src="assets/img/nxcw-icon.svg" alt=""><b>NXCW</b></a><span>© <span id="anno"></span> · IU5VLR · <span data-t="made">fatto a Certaldo, Toscana</span></span></div>
+  <div style="display:flex;gap:20px"><a id="f_rel" href="#">Releases</a><a id="f_iss" href="#">Issues</a></div>
 </div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-/* ======================================================================== impostazioni */
-const REPO = "";   // es. "iu5vlr/nxcw". Vuoto = lo capisce dall'indirizzo di GitHub Pages (utente.github.io/repo)
+const REPO = "";   // es. "iu5vlr/nxcw". Vuoto = lo capisce dall'indirizzo di GitHub Pages
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 function repoDaIndirizzo(){
@@ -297,238 +365,195 @@ function repoDaIndirizzo(){
   if (h) { const p = location.pathname.split("/").filter(Boolean)[0]; return h[1] + "/" + (p || (h[1] + ".github.io")); }
   return "";
 }
-const R = repoDaIndirizzo();
-const GH = R ? "https://github.com/" + R : "https://github.com";
+const R = repoDaIndirizzo(), GH = R ? "https://github.com/" + R : "https://github.com";
 
-/* ======================================================================== testi IT / EN */
+/* ================================================================ testi IT / EN (solo cose che NXCW fa davvero) */
 const T = {
- it:{nav_dl:"Scarica",nav_docs:"Manuale",nav_news:"Novità",new:"NUOVO",h1a:"Il Morse,",h1b:"letto come un operatore.",
-  sub:"NXCW ascolta la banda e trascrive <b>ogni stazione insieme</b>, in tempo reale, con una rete neurale addestrata su migliaia di ore di CW vero. Anche con QRM, QSB e manipolatori storti.",
-  dl:"Scarica",manual:"Manuale",n1:"canali decodificati insieme",n2:"parole al minuto",n3:"download dell'ultima versione",n4:"sul tuo PC, nessun cloud",
+ it:{nav_how:"Come funziona",nav_gal:"Schermate",nav_dl:"Scarica",nav_news:"Novità",new:"NUOVO",h1a:"Il Morse,",h1b:"letto come un operatore.",
+  sub:"NXCW ascolta la banda e trascrive <b>ogni stazione insieme</b>, in tempo reale, con una rete neurale addestrata su CW vero. Sopra ogni parola, il codice che ha sentito.",
+  dl:"Scarica",see:"Guardalo lavorare",n1:"due modi, stessa finestra",n2:"lingue dell'interfaccia",n3:"download dell'ultima versione",n3b:"si installa anche senza internet",n4:"skimmer dal vivo sulla mappa",
+  k_how:"Come funziona",h_how:"Tutto quello che succede in banda, davanti a te.",l_how:"Queste sono schermate vere di NXCW, prese in stazione e dal telefono durante QSO veri.",
+  b1k:"Trascrizione",b1h:"Sopra ogni parola, il Morse che ha sentito.",b1p:"Ogni passaggio ha la sua riga, con l'ora e chi trasmette. Più è luminoso, più NXCW è sicuro.",
+  b1l:["Nominativi in rosso, con il collegamento a QRZ.com","Parole incerte sottolineate, correzioni del dizionario segnate","Tasto destro su una parola per correggerla: la correzione serve all'addestramento"],
+  b2k:"Banda",b2h:"Ogni stazione in banda, la sua riga.",b2p:"Lo scope della radio e il waterfall mostrano chi c'è; a sinistra NXCW tiene la lista delle stazioni, una per operatore.",
+  b2l:["MULTI: tutta la banda insieme · SINGOLO: solo il QSO che segui","LARGO o STRETTO, come il filtro della radio","Clic sul waterfall: la radio va sulla stazione"],
+  b3k:"QSO e mappa",b3h:"Chi trasmette, chi ascolta, e dove.",b3p:"NXCW capisce il QSO: chi chiama, i rapporti, nome e QTH, i saluti. La mappa mostra le due stazioni e gli skimmer che le sentono.",
+  b3l:["Fasi del QSO accese mentre succedono: CQ, chiamata, RST, nome, saluti","Distanza, segnale e velocità di ciascuno","Skimmer RBN e PSK Reporter dal vivo, lobo stimato"],
+  b4k:"Remoto",b4h:"La tua stazione, in tasca.",b4p:"Dal telefono o da un altro PC vedi, ascolti e trasmetti come se fossi in stazione. Anche in 4G/5G, senza app e senza VPN.",
+  b4l:["Audio della radio, waterfall e trascrizione dal vivo","Macro e campo TX: quello che scrivi parte mentre trasmetti","Un QR la prima volta, poi un'icona sul telefono"],
+  k_gal:"Schermate",h_gal:"Guarda NXCW intero.",
+  g:[["Stazione · QSO","stazione-qso.webp","Ragchew seguito in SINGOLO, con mappa e skimmer"],["Stazione · banda","stazione-banda.webp","MULTI: scope della radio a 50 kHz, quattro stazioni insieme"],["Remoto PC · TX","remoto-pc-tx.webp","Modalità TX dal remoto: corrispondente, macro, logbook"],["Telefono","tel","Remoto sullo smartphone: QSO e radio"]],
   k_dl:"Download",h_dl:"Scegli il tuo sistema.",l_dl:"Sempre l'ultima versione, presa direttamente dalla release ufficiale. Tutto dentro: niente da scaricare dopo, si installa anche senza internet.",
-  k_docs:"Documentazione",h_docs:"Tutto quello che serve sapere.",k_f:"Perché NXCW",h_f:"Fatto da un OM, per chi fa radio.",k_n:"Note di rilascio",h_n:"Cosa c'è di nuovo.",
+  k_docs:"Documentazione",h_docs:"Tutto quello che serve sapere.",k_n:"Note di rilascio",h_n:"Cosa c'è di nuovo.",
   req:"Requisiti",sec:"Verifica il file",sec_t:"Il file è pubblicato solo qui. Per controllare che sia integro, confronta la sua impronta SHA-256:",copy:"Copia comando di verifica",
-  h_end:"Accendi la radio.<br>Al resto pensa NXCW.",dl_latest:"Scarica l'ultima versione",made:"fatto a Certaldo, Toscana",source:"Sorgenti",
-  for_you:"PER TE",soon:"in arrivo",rec:"consigliato",other:"altri file",pubb:"pubblicata il",downloads:"download",
+  h_end:"Accendi la radio.<br>Al resto pensa NXCW.",dl_latest:"Scarica l'ultima versione",made:"fatto a Certaldo, Toscana",
+  for_you:"PER TE",soon:"in arrivo",pubb:"pubblicata il",other_os:"altri sistemi",news:"novità",
   doc_man:"Manuale",doc_man_t:"Installazione, radio, CAT, remoto, TX: passo per passo.",doc_read:"Leggimi",doc_read_t:"Le novità di questa versione e come installarla.",doc_all:"Tutte le versioni",doc_all_t:"Archivio completo delle release su GitHub.",
-  err:"Non riesco a leggere le release da GitHub in questo momento. Le trovi tutte qui:",noassets:"Questa release non ha ancora file per questo sistema.",latest:"ultima",pre:"anteprima",verify_copied:"Comando copiato",
-  win_t:"Windows 10 e 11, 64 bit. Installatore con tutto dentro.",lin_t:"Distribuzioni a 64 bit (AppImage, .deb, .rpm).",mac_t:"macOS 12 e successivi, Apple Silicon e Intel.",
-  f:[["Multi-canale","Ogni segnale nella banda ha la sua riga: chiamate, rapporti e ragchew insieme, senza scegliere chi seguire."],
-     ["Rete neurale vera","Addestrata su CW reale e sintetico, con QSB, QRM e manipolazioni umane: legge dove i decoder classici si arrendono."],
-     ["CAT e sintonia","Clic sul waterfall e la radio va sulla stazione, alla nota giusta. Icom, Yaesu, Kenwood, Elecraft."],
-     ["Remoto dal telefono","La tua stazione sullo smartphone, anche in 4G/5G: niente app, niente VPN, collegamento diretto e cifrato."],
-     ["TX e macro","Macro con nominativo e nome dell'altro, campo TX che parte mentre scrivi, logbook ADIF."],
-     ["Tutto sul tuo PC","Nessun servizio esterno per decodificare: funziona anche senza internet."]],
-  r:["Windows 10/11 a 64 bit","Processore a 4 core (consigliati 8)","4 GB di RAM","Scheda audio o interfaccia della radio (USB)","CAT facoltativo per sintonia e TX"]},
- en:{nav_dl:"Download",nav_docs:"Manual",nav_news:"What's new",new:"NEW",h1a:"Morse code,",h1b:"read like an operator.",
-  sub:"NXCW listens to the band and transcribes <b>every station at once</b>, in real time, with a neural network trained on thousands of hours of real CW. Even through QRM, QSB and sloppy fists.",
-  dl:"Download",manual:"Manual",n1:"channels decoded at once",n2:"words per minute",n3:"downloads of the latest version",n4:"on your PC, no cloud",
-  k_dl:"Download",h_dl:"Pick your system.",l_dl:"Always the latest version, straight from the official release. Everything included: nothing else to fetch, installs even offline.",
-  k_docs:"Documentation",h_docs:"Everything you need to know.",k_f:"Why NXCW",h_f:"Built by a ham, for hams.",k_n:"Release notes",h_n:"What's new.",
+  err:"Non riesco a leggere le release da GitHub in questo momento. Le trovi tutte qui:",latest:"ultima",pre:"anteprima",copied:"Comando copiato",
+  win_t:"Windows 10 e 11, 64 bit. Installatore con tutto dentro.",lin_t:"Distribuzioni a 64 bit.",mac_t:"macOS, Apple Silicon e Intel.",
+  r:["Windows 10/11 a 64 bit","Scheda audio o interfaccia USB della radio","CAT facoltativo: sintonia dal waterfall, S-meter e TX","Internet facoltativo: skimmer RBN/PSK, HamQTH e remoto"]},
+ en:{nav_how:"How it works",nav_gal:"Screenshots",nav_dl:"Download",nav_news:"What's new",new:"NEW",h1a:"Morse code,",h1b:"read like an operator.",
+  sub:"NXCW listens to the band and transcribes <b>every station at once</b>, in real time, with a neural network trained on real CW. Above every word, the code it heard.",
+  dl:"Download",see:"Watch it work",n1:"two modes, one window",n2:"interface languages",n3:"downloads of the latest version",n3b:"installs even without internet",n4:"live skimmers on the map",
+  k_how:"How it works",h_how:"Everything happening on the band, in front of you.",l_how:"These are real NXCW screenshots, taken at the station and on the phone during real QSOs.",
+  b1k:"Transcript",b1h:"Above every word, the Morse it heard.",b1p:"Each over gets its own line, with time and who is sending. The brighter, the surer NXCW is.",
+  b1l:["Callsigns in red, linked to QRZ.com","Uncertain words underlined, dictionary fixes marked","Right-click a word to correct it: the fix feeds the training"],
+  b2k:"Band",b2h:"Every station on the band, its own line.",b2p:"The radio scope and waterfall show who's there; on the left NXCW keeps the station list, one per operator.",
+  b2l:["MULTI: the whole band at once · SINGLE: just the QSO you follow","WIDE or NARROW, like the radio filter","Click the waterfall: the radio lands on the station"],
+  b3k:"QSO & map",b3h:"Who sends, who listens, and where.",b3p:"NXCW understands the QSO: who calls, reports, name and QTH, goodbyes. The map shows both stations and the skimmers hearing them.",
+  b3l:["QSO phases light up as they happen: CQ, call, RST, name, 73","Distance, signal and speed of each","Live RBN and PSK Reporter skimmers, estimated beam lobe"],
+  b4k:"Remote",b4h:"Your station, in your pocket.",b4p:"From your phone or another PC you see, hear and transmit as if you were at the station. Even on 4G/5G, no app, no VPN.",
+  b4l:["Radio audio, waterfall and live transcript","Macros and TX field: what you type goes out while sending","A QR code once, then an icon on your phone"],
+  k_gal:"Screenshots",h_gal:"See the whole of NXCW.",
+  g:[["Station · QSO","stazione-qso.webp","Ragchew followed in SINGLE, with map and skimmers"],["Station · band","stazione-banda.webp","MULTI: radio scope at 50 kHz, four stations at once"],["Remote PC · TX","remoto-pc-tx.webp","TX mode from the remote: correspondent, macros, logbook"],["Phone","tel","Remote on the smartphone: QSO and radio"]],
+  k_dl:"Download",h_dl:"Pick your system.",l_dl:"Always the latest version, straight from the official release. Everything inside: nothing else to fetch, installs even offline.",
+  k_docs:"Documentation",h_docs:"Everything you need to know.",k_n:"Release notes",h_n:"What's new.",
   req:"Requirements",sec:"Verify the file",sec_t:"The file is published only here. To check it is intact, compare its SHA-256 fingerprint:",copy:"Copy verification command",
-  h_end:"Turn on the radio.<br>NXCW does the rest.",dl_latest:"Download the latest version",made:"made in Certaldo, Tuscany",source:"Source",
-  for_you:"FOR YOU",soon:"coming soon",rec:"recommended",other:"other files",pubb:"released",downloads:"downloads",
+  h_end:"Turn on the radio.<br>NXCW does the rest.",dl_latest:"Download the latest version",made:"made in Certaldo, Tuscany",
+  for_you:"FOR YOU",soon:"coming soon",pubb:"released",other_os:"other systems",news:"what's new",
   doc_man:"Manual",doc_man_t:"Install, radio, CAT, remote, TX: step by step.",doc_read:"Readme",doc_read_t:"What's new in this version and how to install it.",doc_all:"All versions",doc_all_t:"Full release archive on GitHub.",
-  err:"Can't read the releases from GitHub right now. You'll find them all here:",noassets:"This release has no files for this system yet.",latest:"latest",pre:"preview",verify_copied:"Command copied",
-  win_t:"Windows 10 and 11, 64-bit. Installer with everything inside.",lin_t:"64-bit distributions (AppImage, .deb, .rpm).",mac_t:"macOS 12 and later, Apple Silicon and Intel.",
-  f:[["Multi-channel","Every signal in the band gets its own line: calls, reports and ragchews together, no need to pick one."],
-     ["A real neural network","Trained on real and synthetic CW with QSB, QRM and human fists: it reads where classic decoders give up."],
-     ["CAT & tuning","Click the waterfall and the radio lands on the station, on the right pitch. Icom, Yaesu, Kenwood, Elecraft."],
-     ["Remote from your phone","Your station on your smartphone, even on 4G/5G: no app, no VPN, direct encrypted link."],
-     ["TX & macros","Macros with the other op's call and name, a TX field that sends as you type, ADIF logbook."],
-     ["All on your PC","No external service to decode: works even without internet."]],
-  r:["Windows 10/11, 64-bit","4-core CPU (8 recommended)","4 GB RAM","Sound card or radio interface (USB)","Optional CAT for tuning and TX"]}
+  err:"Can't read the releases from GitHub right now. You'll find them all here:",latest:"latest",pre:"preview",copied:"Command copied",
+  win_t:"Windows 10 and 11, 64-bit. Installer with everything inside.",lin_t:"64-bit distributions.",mac_t:"macOS, Apple Silicon and Intel.",
+  r:["Windows 10/11, 64-bit","Sound card or USB radio interface","Optional CAT: tuning from the waterfall, S-meter and TX","Optional internet: RBN/PSK skimmers, HamQTH and remote"]}
 };
-let L = (()=>{try{const s=localStorage.getItem("nxcw_lang");if(s)return s}catch(e){}return (navigator.language||"it").toLowerCase().startsWith("it")?"it":"en"})();
-const t = k => (T[L][k] ?? T.it[k] ?? k);
+let L=(()=>{try{const s=localStorage.getItem("nxcw_lang");if(s)return s}catch(e){}return (navigator.language||"it").toLowerCase().startsWith("it")?"it":"en"})();
+const t=k=>(T[L][k]??T.it[k]??k);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function lingua(l){L=l;try{localStorage.setItem("nxcw_lang",l)}catch(e){}document.documentElement.lang=l;
-  document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(e.hasAttribute("data-html")||/<br>|<b>/.test(v))e.innerHTML=v;else e.textContent=v});
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(/<br>|<b>/.test(v))e.innerHTML=v;else e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
-  funzioni();requisiti();if(DATI)disegna(DATI)}
+  for(const k of ["b1l","b2l","b3l","b4l"])$(k).innerHTML=T[L][k].map(x=>"<li>"+esc(x)+"</li>").join("");
+  $("req").innerHTML=T[L].r.map(r=>"<li>"+esc(r)+"</li>").join("");
+  galleria(galleria.i||0);if(DATI)disegna(DATI)}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>lingua(b.dataset.l));
 
-/* ======================================================================== icone */
+/* ================================================================ galleria */
+function galleria(i){galleria.i=i;const g=T[L].g;
+  $("schede").innerHTML=g.map((x,k)=>'<button'+(k===i?' class="on"':'')+' data-k="'+k+'">'+esc(x[0])+"</button>").join("");
+  $("schede").querySelectorAll("button").forEach(b=>b.onclick=()=>galleria(+b.dataset.k));
+  const x=g[i];
+  $("gal").innerHTML=x[1]==="tel"?'<div class="tel"><img src="assets/img/telefono-qso.webp" alt="" loading="lazy"><img src="assets/img/telefono-rx.webp" alt="" loading="lazy"></div>'
+    :'<img src="assets/img/'+x[1]+'" alt="'+esc(x[2])+'" loading="lazy">';
+  $("didas").textContent=x[2]}
+
+/* ================================================================ icone */
 const IC={
- win:'<svg width="26" height="26" viewBox="0 0 24 24" fill="var(--cyan)"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
- lin:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.5.4 2.4.2 3.6-.3 1.6-2.7 3.4-3.1 6-.2 1.4.4 2.4 1.4 2.8"/><path d="M12 2c2.2 0 3.5 1.8 3.5 4.2 0 1.5-.4 2.4-.2 3.6.3 1.6 2.7 3.4 3.1 6 .2 1.4-.4 2.4-1.4 2.8"/><path d="M7 19.6c1 1.6 3 2.4 5 2.4s4-.8 5-2.4"/><circle cx="10.4" cy="6.4" r=".6" fill="var(--amber)"/><circle cx="13.6" cy="6.4" r=".6" fill="var(--amber)"/><path d="M10.5 8.6 12 9.6l1.5-1"/></svg>',
+ win:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#4aa3ff"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
+ lin:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.5.4 2.4.2 3.6-.3 1.6-2.7 3.4-3.1 6-.2 1.4.4 2.4 1.4 2.8"/><path d="M12 2c2.2 0 3.5 1.8 3.5 4.2 0 1.5-.4 2.4-.2 3.6.3 1.6 2.7 3.4 3.1 6 .2 1.4-.4 2.4-1.4 2.8"/><path d="M7 19.6c1 1.6 3 2.4 5 2.4s4-.8 5-2.4"/></svg>',
  mac:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#e5e7eb"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4zM13.8 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>',
  dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>',
  book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
  file:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
  arch:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1.5"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>',
- fr:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
- f:['<path d="M3 6h18M3 12h18M3 18h12"/>','<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>','<path d="M2 20h20M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/>','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','<path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 3 3-3 3"/>','<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>']
-};
+ fr:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'};
 
-/* ======================================================================== dati della release */
+/* ================================================================ release da GitHub */
 let DATI=null;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MB=b=>b>=1e9?(b/1e9).toFixed(2)+" GB":b>=1e6?(b/1e6).toFixed(1)+" MB":Math.max(1,Math.round(b/1e3))+" KB";
 const data=s=>new Date(s).toLocaleDateString(L==="it"?"it-IT":"en-GB",{day:"numeric",month:"long",year:"numeric"});
-function mioOS(){const u=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
-  if(/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent))return"win";   // dal telefono si scarica per il PC della stazione
-  if(/win/i.test(u))return"win";if(/mac|iphone|ipad/i.test(u))return"mac";if(/linux|x11|android/i.test(u))return"lin";return"win"}
+function mioOS(){if(/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent))return"win";
+  const u=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  if(/win/i.test(u))return"win";if(/mac/i.test(u))return"mac";if(/linux|x11/i.test(u))return"lin";return"win"}
 function tipo(n){const x=n.toLowerCase();
   if(/\.(sha256|sha256sum|asc|sig)$|sha256sums/.test(x))return"sha";
   if(/manual|manuale/.test(x))return"man";
-  if(/leggimi|readme/.test(x))return"read";
-  if(/changelog|novit/.test(x))return"read";
+  if(/leggimi|readme|changelog/.test(x))return"read";
   if(/\.(dmg|pkg)$|mac|darwin|osx/.test(x))return"mac";
   if(/\.(appimage|deb|rpm)$|linux|\.tar\.(gz|xz)$/.test(x))return"lin";
-  if(/\.(exe|msi|msix)$|win|setup/.test(x))return"win";
-  if(/\.zip$/.test(x))return"win";
+  if(/\.(exe|msi|msix|zip)$|win|setup/.test(x))return"win";
   return"altro"}
-function priorita(n){const x=n.toLowerCase();return /setup|install/.test(x)?0:/\.(exe|msi|dmg|appimage)$/.test(x)?1:/\.(deb|rpm|pkg)$/.test(x)?2:/\.zip$/.test(x)?3:4}
-
-const DEMO=[{tag_name:"v0.36.8",name:"NXCW 0.36.R8 — Remoto senza Tailscale",published_at:"2026-12-13T01:16:00Z",prerelease:false,html_url:"#",
+const prio=n=>{const x=n.toLowerCase();return /setup|install/.test(x)?0:/\.(exe|msi|dmg|appimage)$/.test(x)?1:/\.(deb|rpm|pkg)$/.test(x)?2:/\.zip$/.test(x)?3:4};
+const DEMO=[{tag_name:"v0.36.R8",name:"NXCW 0.36.R8 — Remoto senza Tailscale",published_at:"2026-12-13T01:16:00Z",prerelease:false,html_url:"#",
   body:"### Novità\n- **Remoto senza Tailscale**: il telefono si collega *diretto* alla stazione, anche in 4G/5G. Niente app, niente VPN.\n- QR e link copiabile in **Impostazioni → Remoto**.\n- Il testo scritto a mano nel remoto parte sempre, anche dopo una macro.\n- I pallini delle macro restano accesi anche se Chrome si chiude.\n\n### Correzioni\n- Chrome sul telefono non si blocca più ai passaggi RX/TX.\n- Fantasmi delle bande laterali di manipolazione eliminati.\n\n> Tailscale resta disponibile: le due strade funzionano insieme.",
-  assets:[{name:"NXCW-0.36.R8-setup.exe",size:212e6,download_count:1342,browser_download_url:"#"},{name:"NXCW-0.36.R8-portabile.zip",size:230e6,download_count:211,browser_download_url:"#"},{name:"NXCW-Manuale-0.36.pdf",size:4.2e6,download_count:640,browser_download_url:"#"},{name:"LEGGIMI_0.36.R8.txt",size:2e3,download_count:88,browser_download_url:"#"},{name:"SHA256SUMS.txt",size:300,download_count:40,browser_download_url:"#"}]},
- {tag_name:"v0.36.7",name:"NXCW 0.36.R7",published_at:"2026-12-12T19:40:00Z",prerelease:false,html_url:"#",body:"- Il campo TX del remoto usa il contatore della stazione.\n- Pallini delle macro salvati nel telefono.",assets:[]},
- {tag_name:"v0.36.6",name:"NXCW 0.36.R6",published_at:"2026-12-11T22:50:00Z",prerelease:true,html_url:"#",body:"- Bande laterali di manipolazione riconosciute come fantasmi.\n- Nomi muti tolti dopo 1 minuto.",assets:[]}];
-
+  assets:[{name:"NXCW-0.36.R8-setup.exe",size:212e6,download_count:0,browser_download_url:"#"},{name:"LEGGIMI_0.36.R8.txt",size:2e3,download_count:0,browser_download_url:"#"},{name:"SHA256SUMS.txt",size:300,download_count:0,browser_download_url:"#"}]},
+ {tag_name:"v0.36.R7",name:"NXCW 0.36.R7",published_at:"2026-12-12T19:40:00Z",prerelease:false,html_url:"#",body:"- Il campo TX del remoto usa il contatore della stazione.\n- Pallini delle macro salvati nel telefono.",assets:[]}];
 async function carica(){
   if(q.get("demo")||!R)return DEMO;
   const k="nxcw_rel_"+R;
   try{const c=JSON.parse(sessionStorage.getItem(k)||"null");if(c&&Date.now()-c.t<600000)return c.d}catch(e){}
   const r=await fetch("https://api.github.com/repos/"+R+"/releases?per_page=30",{headers:{Accept:"application/vnd.github+json"}});
   if(!r.ok)throw new Error("GitHub "+r.status);
-  let d=(await r.json()).filter(x=>!x.draft);
+  const d=(await r.json()).filter(x=>!x.draft);
   try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}
-  fetch("https://api.github.com/repos/"+R).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.stargazers_count!=null)$("stelle").textContent="★ "+j.stargazers_count.toLocaleString()}).catch(()=>{});
+  fetch("https://api.github.com/repos/"+R).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.stargazers_count)$("stelle").textContent="★ "+j.stargazers_count}).catch(()=>{});
   return d}
-
-function md(s){ // markdown essenziale, sicuro (tutto passa da esc)
-  const righe=esc(s||"").replace(/\r/g,"").split("\n");let o="",lista=false,pre=false;
-  const inl=x=>x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<i>$2</i>")
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-  for(const r of righe){
-    if(/^```/.test(r)){o+=pre?"</code></pre>":"<pre><code>";pre=!pre;continue}
-    if(pre){o+=r+"\n";continue}
-    const li=r.match(/^\s*[-*+]\s+(.*)/);
-    if(li){if(!lista){o+="<ul>";lista=true}o+="<li>"+inl(li[1])+"</li>";continue}
-    if(lista){o+="</ul>";lista=false}
-    const h=r.match(/^(#{1,4})\s+(.*)/);
-    if(h){o+="<h4>"+inl(h[2])+"</h4>";continue}
-    if(/^&gt;\s?/.test(r)){o+="<blockquote>"+inl(r.replace(/^&gt;\s?/,""))+"</blockquote>";continue}
-    if(r.trim())o+="<p>"+inl(r)+"</p>"}
+function md(s){const righe=esc(s||"").replace(/\r/g,"").split("\n");let o="",lista=false,pre=false;
+  const inl=x=>x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  for(const r of righe){if(/^```/.test(r)){o+=pre?"</code></pre>":"<pre><code>";pre=!pre;continue}if(pre){o+=r+"\n";continue}
+    const li=r.match(/^\s*[-*+]\s+(.*)/);if(li){if(!lista){o+="<ul>";lista=true}o+="<li>"+inl(li[1])+"</li>";continue}
+    if(lista){o+="</ul>";lista=false}const h=r.match(/^(#{1,4})\s+(.*)/);if(h){o+="<h4>"+inl(h[2])+"</h4>";continue}
+    if(/^&gt;\s?/.test(r)){o+="<blockquote>"+inl(r.replace(/^&gt;\s?/,""))+"</blockquote>";continue}if(r.trim())o+="<p>"+inl(r)+"</p>"}
   if(lista)o+="</ul>";if(pre)o+="</code></pre>";return o}
-
 function disegna(rel){
   DATI=rel;const ult=rel.find(x=>!x.prerelease)||rel[0];
   if(!ult){$("err").innerHTML='<div class="errore">'+esc(t("err"))+' <a href="'+GH+'/releases">'+GH+'/releases</a></div>';return}
   const ver=(ult.name&&/\d/.test(ult.name)?ult.name:ult.tag_name);
-  const gruppi={win:[],lin:[],mac:[],man:[],read:[],sha:[],altro:[]};
-  for(const a of ult.assets||[])gruppi[tipo(a.name)].push(a);
-  for(const g in gruppi)gruppi[g].sort((a,b)=>priorita(a.name)-priorita(b.name));
+  const G={win:[],lin:[],mac:[],man:[],read:[],sha:[],altro:[]};
+  for(const a of ult.assets||[])G[tipo(a.name)].push(a);
+  for(const g in G)G[g].sort((a,b)=>prio(a.name)-prio(b.name));
   const tot=(ult.assets||[]).filter(a=>["win","lin","mac"].includes(tipo(a.name))).reduce((s,a)=>s+(a.download_count||0),0);
   const mio=mioOS(),nomi={win:"Windows",lin:"Linux",mac:"macOS"};
-  /* apertura */
   $("pilltxt").textContent=ver;
-  const princ=gruppi[mio][0]||gruppi.win[0];const os=gruppi[mio][0]?mio:"win";
-  $("bigtxt").textContent=t("dl")+" "+(L==="it"?"per ":"for ")+nomi[os];
+  const os=G[mio][0]?mio:"win",princ=G[os][0];
+  $("bigtxt").textContent=t("dl")+(L==="it"?" per ":" for ")+nomi[os];
   $("bigsub").textContent=princ?(ult.tag_name+" · "+MB(princ.size)):ult.tag_name;
   $("big").href=princ?princ.browser_download_url:(ult.html_url||GH+"/releases/latest");
   $("fine_dl").textContent=t("dl_latest")+" · "+ult.tag_name;
-  $("meta").innerHTML=esc(t("pubb"))+" "+esc(data(ult.published_at))+' · <a href="#scarica">'+(L==="it"?"altri sistemi":"other systems")+'</a> · <a href="#novita">'+(L==="it"?"novità":"what's new")+"</a>";
-  conta($("n3"),tot);
-  /* sistemi */
-  $("os").innerHTML=["win","mac","lin"].map(k=>{
-    const fs=gruppi[k];const tuo=k===mio;
-    return '<div class="oc rivela vista'+(tuo?' tuo':'')+'" data-tuo="'+esc(t("for_you"))+'"><div class="ic">'+IC[k]+'</div><h3>'+nomi[k]+'</h3><p>'+esc(t(k+"_t"))+'</p>'+
-      (fs.length?'<div class="files">'+fs.map((a,i)=>'<a class="file" href="'+esc(a.browser_download_url)+'">'+IC.dl+'<span class="n">'+esc(a.name)+'</span><span class="d">'+MB(a.size)+'</span></a>').join("")+'</div>'
-       :'<div class="presto">'+esc(t("soon"))+'</div>')+'</div>'}).join("");
-  /* documenti */
-  const man=gruppi.man[0],rd=gruppi.read[0];
-  const docs=[[IC.book,t("doc_man"),t("doc_man_t"),man?man.browser_download_url:GH+"/blob/"+encodeURIComponent(ult.tag_name)+"/MANUALE.md"],
-              [IC.file,t("doc_read"),t("doc_read_t"),rd?rd.browser_download_url:GH+"/blob/"+encodeURIComponent(ult.tag_name)+"/README.md"],
-              [IC.arch,t("doc_all"),t("doc_all_t"),GH+"/releases"]];
-  $("docs").innerHTML=docs.map(d=>'<a class="doc rivela vista" href="'+esc(d[3])+'" target="_blank" rel="noopener"><div class="ic">'+d[0]+'</div><div><h4>'+esc(d[1])+'</h4><p>'+esc(d[2])+'</p></div><span class="fr">'+IC.fr+'</span></a>').join("");
-  /* versioni */
+  $("meta").innerHTML=esc(t("pubb"))+" "+esc(data(ult.published_at))+' · <a href="#scarica">'+esc(t("other_os"))+'</a> · <a href="#novita">'+esc(t("news"))+"</a>";
+  if(tot>=100){$("n3t").textContent=t("n3");conta($("n3"),tot)}else{$("n3").innerHTML="Offline";$("n3t").textContent=t("n3b")}
+  $("os").innerHTML=["win","mac","lin"].map(k=>{const fs=G[k];
+    return '<div class="oc'+(k===mio?' tuo':'')+'" data-tuo="'+esc(t("for_you"))+'"><div class="ic">'+IC[k]+'</div><h3>'+nomi[k]+'</h3><p>'+esc(t(k+"_t"))+'</p>'+
+      (fs.length?'<div class="files">'+fs.map(a=>'<a class="file" href="'+esc(a.browser_download_url)+'">'+IC.dl+'<span class="n">'+esc(a.name)+'</span><span class="d">'+MB(a.size)+'</span></a>').join("")+'</div>':'<div class="presto">'+esc(t("soon"))+'</div>')+'</div>'}).join("");
+  const man=G.man[0],rd=G.read[0];
+  const docs=[[IC.book,t("doc_man"),t("doc_man_t"),man?man.browser_download_url:GH+"/releases/latest"],[IC.file,t("doc_read"),t("doc_read_t"),rd?rd.browser_download_url:GH+"/releases/latest"],[IC.arch,t("doc_all"),t("doc_all_t"),GH+"/releases"]];
+  $("docs").innerHTML=docs.map(d=>'<a class="doc" href="'+esc(d[3])+'" target="_blank" rel="noopener"><div class="ic">'+d[0]+'</div><div><h4>'+esc(d[1])+'</h4><p>'+esc(d[2])+'</p></div><span class="fr">'+IC.fr+'</span></a>').join("");
   $("vers").innerHTML=rel.map((r,i)=>'<button data-i="'+i+'"'+(r===ult?' class="on"':'')+'><span>'+esc(r.tag_name)+'<br><small>'+esc(data(r.published_at))+'</small></span>'+(r===ult?'<span class="tag">'+esc(t("latest"))+'</span>':r.prerelease?'<span class="tag pre">'+esc(t("pre"))+'</span>':'')+'</button>').join("");
   $("vers").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("vers").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));nota(rel[+b.dataset.i])});
   nota(ult);
-  /* verifica */
-  const shaA=gruppi.sha[0];
-  $("sha").textContent=princ?(L==="it"?"PowerShell:  ":"PowerShell:  ")+'Get-FileHash .\\'+princ.name+' -Algorithm SHA256':"—";
-  $("copiasha").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("sha").textContent.replace(/^PowerShell:\s+/,"")).then(()=>toast(t("verify_copied")))};
-  if(shaA)$("sha").innerHTML+='<br><a href="'+esc(shaA.browser_download_url)+'" style="color:var(--teal)">'+esc(shaA.name)+"</a>";
-  osservaRivela()}
-function nota(r){
-  const fs=(r.assets||[]);
+  $("sha").textContent=princ?"Get-FileHash .\\"+princ.name+" -Algorithm SHA256":"—";
+  if(G.sha[0])$("sha").innerHTML+='<br><a href="'+esc(G.sha[0].browser_download_url)+'" style="color:var(--g)">'+esc(G.sha[0].name)+"</a>";
+  $("copiasha").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("sha").firstChild.textContent).then(()=>toast(t("copied")))}}
+function nota(r){const fs=r.assets||[];
   $("corpo").innerHTML='<h3>'+esc(r.name||r.tag_name)+'</h3><div class="q">'+esc(r.tag_name)+" · "+esc(data(r.published_at))+'</div><div class="md">'+(md(r.body)||"<p>—</p>")+'</div>'+
-   (fs.length?'<div class="tutti">'+fs.map(a=>'<a href="'+esc(a.browser_download_url)+'">↓ '+esc(a.name)+'</a>').join("")+'</div>':'<div class="tutti"><a href="'+esc(r.html_url||GH+"/releases")+'" target="_blank" rel="noopener">GitHub ↗</a></div>')}
-function conta(el,n){const t0=performance.now(),d=1400;(function f(now){const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString(L==="it"?"it-IT":"en-US");if(k<1)requestAnimationFrame(f)})(t0)}
-function funzioni(){$("funz").innerHTML=T[L].f.map((f,i)=>'<div class="fz"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC.f[i]+'</svg></div><h4>'+esc(f[0])+'</h4><p>'+esc(f[1])+'</p></div>').join("")}
-function requisiti(){$("req").innerHTML=T[L].r.map(r=>"<li>"+esc(r)+"</li>").join("")}
+   (fs.length?'<div class="tutti">'+fs.map(a=>'<a href="'+esc(a.browser_download_url)+'">↓ '+esc(a.name)+'</a>').join("")+'</div>':'')}
+function conta(el,n){const t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString(L==="it"?"it-IT":"en-US");if(k<1)requestAnimationFrame(f)})(t0)}
 function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
 
-/* ======================================================================== waterfall vivo + decoder */
-const MORSE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",
- 0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.","/":"-..-.","?":"..--.."};
-// ogni elemento: [acceso, unita', carattere finito (solo sulla pausa dopo l'ultimo segno)]
-function tasti(txt){const o=[];for(const ch of txt){if(ch===" "){o.push([0,4," "]);continue}const m=MORSE[ch];if(!m)continue;
-  [...m].forEach((s,i)=>{o.push([1,s==="."?1:3]);if(i<m.length-1)o.push([0,1])});o.push([0,3,ch])}return o}
-const STAZ=[
- {f:.16,c:"IK4XYZ",wpm:24,txt:["CQ CQ DE IK4XYZ IK4XYZ K","TNX FER CALL UR RST 599 5NN","NAME MARCO QTH BOLOGNA BK"]},
- {f:.34,c:"DL1ABC",wpm:30,txt:["TEST DL1ABC DL1ABC","5NN 14","TU DL1ABC TEST"]},
- {f:.52,c:"EA1EYL",wpm:20,txt:["IU5VLR DE EA1EYL GM DR OM","UR 579 579 NAME LUIS","73 ES GL SK"]},
- {f:.70,c:"W1AW",wpm:18,txt:["QST QST QST DE W1AW","ARRL BULLETIN NR 50","PROPAGATION FORECAST"]},
- {f:.86,c:"JA1QRZ",wpm:26,txt:["CQ DX CQ DX DE JA1QRZ","JA1QRZ UP 2 K"]}];
-const cv=$("wf"),cx=cv.getContext("2d",{alpha:false});
-let W=0,H=0,img=null,DPR=1;
-function dim(){DPR=Math.min(1.5,window.devicePixelRatio||1);W=Math.max(200,Math.floor(cv.clientWidth*DPR/2));H=Math.max(150,Math.floor(cv.clientHeight*DPR/2));cv.width=W;cv.height=H;cx.fillStyle="#05080b";cx.fillRect(0,0,W,H);img=cx.createImageData(W,1)}
-const PAL=(()=>{const p=new Uint8ClampedArray(256*3);const st=[[0,5,8,11],[60,6,40,48],[120,10,110,110],[180,40,220,190],[230,180,255,235],[255,255,255,255]];
-  for(let i=0;i<256;i++){let a=st[0],b=st[st.length-1];for(let k=0;k<st.length-1;k++)if(i>=st[k][0]&&i<=st[k+1][0]){a=st[k];b=st[k+1];break}
-   const u=(i-a[0])/Math.max(1,b[0]-a[0]);for(let c=0;c<3;c++)p[i*3+c]=a[c+1]+(b[c+1]-a[c+1])*u}return p})();
-const sorg=STAZ.map((s,i)=>({...s,ti:0,k:tasti(s.txt[0]),ki:0,kt:0,on:false,quiet:i*1.7+.5,scritto:"",riga:null,dec:[]}));
-let tUlt=performance.now(),riduci=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function passo(dt){
-  for(const s of sorg){
-    if(s.quiet>0){s.quiet-=dt;s.on=false;continue}
-    const u=1.2/s.wpm;s.kt-=dt;
-    while(s.kt<=0){
-      if(s.ki>=s.k.length){ // frase finita
-        s.ti=(s.ti+1)%s.txt.length;s.k=tasti(s.txt[s.ti]);s.ki=0;s.quiet=1.2+Math.random()*2.5;s.on=false;scrivi(s," ",true);break}
-      const [on,n,ch]=s.k[s.ki++];s.on=!!on;s.kt+=n*u*(0.9+Math.random()*0.2);
-      if(ch)scrivi(s,ch)}}}
-const RIGHE=$("righe");
-function scrivi(s,x,fine){
-  if(fine){if(s.riga){const k=s.riga.querySelector(".k");if(k)k.remove()}s.riga=null;return}
-  if(!x)return;
-  if(!s.riga){const d=document.createElement("div");d.className="riga nuova";d.innerHTML='<span class="f">'+Math.round(400+s.f*600)+'</span><span class="c">'+s.c+'</span><span class="t"><span class="x"></span><span class="k"></span></span>';
-    RIGHE.appendChild(d);while(RIGHE.children.length>8)RIGHE.firstChild.remove();s.riga=d}
-  const e=s.riga.querySelector(".x");e.textContent=(e.textContent+x).slice(-48)}
-function riga(){
-  const d=img.data;const L0=performance.now()/1000;
-  for(let x=0;x<W;x++){
-    let v=18+Math.random()*26+Math.sin(x*.05+L0)*3;
-    for(const s of sorg){const dx=(x/W-s.f)*W;const w=Math.max(1.6,W*.0035);if(Math.abs(dx)<w*4){const g=Math.exp(-dx*dx/(2*w*w));v+=s.on?g*210:g*10}}
-    // bande laterali deboli e QSB
-    const i=Math.max(0,Math.min(255,v|0))*3;d[x*4]=PAL[i];d[x*4+1]=PAL[i+1];d[x*4+2]=PAL[i+2];d[x*4+3]=255}
+/* ================================================================ waterfall con i colori di NXCW */
+const MORSE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.","/":"-..-."};
+function tasti(txt){const o=[];for(const ch of txt){if(ch===" "){o.push([0,4]);continue}const m=MORSE[ch];if(!m)continue;[...m].forEach((s,i)=>{o.push([1,s==="."?1:3]);if(i<m.length-1)o.push([0,1])});o.push([0,3])}return o}
+const sorg=[[.12,24,"CQ CQ DE IU5VLR K"],[.27,30,"TEST IK4XYZ 5NN"],[.41,19,"R TNX UR 599 NAME GABRI"],[.58,26,"CQ DX DE DA26IDPD"],[.73,17,"QST DE W1AW"],[.88,22,"73 TU SK"]].map((s,i)=>({f:s[0],wpm:s[1],txt:s[2],k:tasti(s[2]),ki:0,kt:0,on:false,quiet:i*1.3+.3}));
+const cv=$("wf"),cx=cv.getContext("2d",{alpha:false});let W=0,H=0,img=null;
+function dim(){W=Math.max(200,Math.floor(cv.clientWidth/2));H=Math.max(150,Math.floor(cv.clientHeight/2));cv.width=W;cv.height=H;cx.fillStyle="#080d11";cx.fillRect(0,0,W,H);img=cx.createImageData(W,1)}
+// stessa scala del waterfall dell'app: blu scuro -> blu -> verde -> giallo -> rosso
+const PAL=(()=>{const p=new Uint8ClampedArray(768),st=[[0,8,13,17],[50,10,30,70],[110,20,80,170],[160,30,170,200],[205,120,230,120],[235,250,220,60],[255,250,90,60]];
+  for(let i=0;i<256;i++){let a=st[0],b=st[st.length-1];for(let k=0;k<st.length-1;k++)if(i>=st[k][0]&&i<=st[k+1][0]){a=st[k];b=st[k+1];break}const u=(i-a[0])/Math.max(1,b[0]-a[0]);for(let c=0;c<3;c++)p[i*3+c]=a[c+1]+(b[c+1]-a[c+1])*u}return p})();
+function passo(dt){for(const s of sorg){if(s.quiet>0){s.quiet-=dt;s.on=false;continue}const u=1.2/s.wpm;s.kt-=dt;
+  while(s.kt<=0){if(s.ki>=s.k.length){s.ki=0;s.quiet=1+Math.random()*2.5;s.on=false;break}const [on,n]=s.k[s.ki++];s.on=!!on;s.kt+=n*u*(.9+Math.random()*.2)}}}
+function riga(){const d=img.data,w=Math.max(1.4,W*.003);
+  for(let x=0;x<W;x++){let v=24+Math.random()*34;for(const s of sorg){const dx=x-s.f*W;if(dx>-5*w&&dx<5*w){const g=Math.exp(-dx*dx/(2*w*w));v+=s.on?g*200:g*14}}
+    const i=Math.min(255,v|0)*3;d[x*4]=PAL[i];d[x*4+1]=PAL[i+1];d[x*4+2]=PAL[i+2];d[x*4+3]=255}
   cx.drawImage(cv,0,0,W,H-1,0,1,W,H-1);cx.putImageData(img,0,0)}
-function ciclo(now){const dt=Math.min(.1,(now-tUlt)/1000);tUlt=now;
-  if(!document.hidden){passo(dt);if(!riduci){riga();riga()}}
-  requestAnimationFrame(ciclo)}
+let tU=performance.now();const fermo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ciclo(now){const dt=Math.min(.1,(now-tU)/1000);tU=now;if(!document.hidden&&scrollY<900&&!fermo){passo(dt);riga();riga()}requestAnimationFrame(ciclo)}
 
-/* ======================================================================== morse finale "CQ" */
-(function(){const m=$("morse");const seq=tasti("CQ CQ");let h="";const el=[];
-  for(const [on,n] of seq){if(on){h+='<b style="width:'+(n===1?10:34)+'px"></b>'}else if(n===4)h+="<i></i><i></i>";else if(n>=3)h+="<i></i>"}m.innerHTML=h;
-  const bs=[...m.querySelectorAll("b")];let i=0;setInterval(()=>{bs.forEach((b,k)=>b.classList.toggle("on",k===i));i=(i+1)%(bs.length+4)},170)})();
+/* ================================================================ la finestra si raddrizza scorrendo */
+function inclina(){if(innerWidth<=760)return;const f=$("finestra");const r=f.getBoundingClientRect(),vh=innerHeight;const k=Math.max(0,Math.min(1,(vh-r.top)/(vh*.9)));
+  f.style.setProperty("--rx",(16*(1-k)).toFixed(2)+"deg");f.style.setProperty("--sc",(.94+.06*k).toFixed(3))}
+addEventListener("scroll",()=>{$("nav").classList.toggle("su",scrollY>20);inclina()},{passive:true});
 
-/* ======================================================================== comparsa nello scorrere */
-let oss=null;
-function osservaRivela(){if(!("IntersectionObserver" in window)){document.querySelectorAll(".rivela").forEach(e=>e.classList.add("vista"));return}
-  oss=oss||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vista");oss.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll(".rivela:not(.vista)").forEach(e=>oss.observe(e))}
-addEventListener("scroll",()=>$("nav").classList.toggle("su",scrollY>20),{passive:true});
+/* ================================================================ CQ CQ in Morse */
+(function(){const m=$("morse");let h="";for(const [on,n] of tasti("CQ CQ")){if(on)h+='<b style="width:'+(n===1?10:34)+'px"></b>';else if(n===4)h+="<i></i><i></i>";else if(n===3)h+="<i></i>"}m.innerHTML=h;
+  const bs=[...m.querySelectorAll("b")];let i=0;setInterval(()=>{bs.forEach((b,k)=>b.classList.toggle("on",k===i));i=(i+1)%(bs.length+5)},170)})();
 
-/* ======================================================================== avvio */
-$("anno").textContent=new Date().getFullYear();
-$("ghlink").href=GH;$("f_rel").href=GH+"/releases";$("f_iss").href=GH+"/issues";$("f_src").href=GH;
-lingua(L);dim();addEventListener("resize",()=>{clearTimeout(dim.t);dim.t=setTimeout(dim,150)});
-requestAnimationFrame(ciclo);osservaRivela();
-carica().then(disegna).catch(e=>{console.warn(e);
-  $("err").innerHTML='<div class="errore">'+esc(t("err"))+' <a href="'+GH+'/releases" style="color:var(--teal)">'+esc(GH)+'/releases</a></div>';
+/* ================================================================ comparsa scorrendo */
+const oss="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vista");oss.unobserve(e.target)}}),{threshold:.1}):null;
+document.querySelectorAll(".rivela").forEach(e=>oss?oss.observe(e):e.classList.add("vista"));
+
+/* ================================================================ avvio */
+$("anno").textContent=new Date().getFullYear();$("ghlink").href=GH;$("f_rel").href=GH+"/releases";$("f_iss").href=GH+"/issues";
+lingua(L);dim();inclina();addEventListener("resize",()=>{clearTimeout(dim.t);dim.t=setTimeout(dim,150)});requestAnimationFrame(ciclo);
+carica().then(disegna).catch(e=>{console.warn(e);$("err").innerHTML='<div class="errore">'+esc(t("err"))+' <a href="'+GH+'/releases" style="color:var(--g)">'+esc(GH)+'/releases</a></div>';
   $("pilltxt").textContent="GitHub";$("bigsub").textContent="GitHub Releases";$("big").href=GH+"/releases/latest";$("meta").textContent="";$("corpo").innerHTML="";$("n3").textContent="—"});
 </script>
 </body>
