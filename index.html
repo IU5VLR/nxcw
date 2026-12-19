@@ -3,195 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NXCW, decoder CW e RTTY per radioamatori</title>
-<meta name="description" content="NXCW ascolta la tua radio e scrive il CW e l'RTTY di tutta la banda, segue il QSO, compila il log e trasmette. Si usa anche dal telefono.">
+<title>NXCW, il prossimo passo della decodifica CW</title>
+<meta name="description" content="NXCW legge il CW e l'RTTY di tutta la banda come un operatore esperto: separa le stazioni, capisce il QSO, riconosce i nominativi e li conferma con gli skimmer. Trasmette, compila il log, funziona anche dal telefono.">
+<meta property="og:title" content="NXCW, il prossimo passo della decodifica CW">
+<meta property="og:image" content="assets/img/swl.webp">
 <link rel="icon" href="assets/img/nxcw-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/nxcw-icon-512.png">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/swl.webp" as="image">
 <style>
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-ext-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 
+
 :root{
-  /* gli stessi colori dell'app (Gabriele 18/12: "il fondo deve essere nero come l'app") */
-  --carta:#0b1016;      /* sfondo dell'app */
-  --carta2:#111921;     /* pannelli */
-  --inchiostro:#E6EDF3; /* testo */
-  --grigio:#8593a0;
-  --riga:#1e2a35;
-  --scope:#2fd3b5;      /* verde acqua dell'app: segni del Morse, link, pulsante */
-  --qsl:#ff5d6c;        /* rosso dei nominativi */
-  --notte:#111921;
-  --ambra:#f5b942;
-  --sans:"Archivo",system-ui,sans-serif;
-  --mono:"Plex Mono",ui-monospace,Consolas,monospace;
-  --larg:1180px;
+  /* i colori dell'app */
+  --fondo:#0b1016;--pannello:#111921;--pannello2:#16202a;--riga:#1e2a35;--bordo:#2a3946;
+  --testo:#E6EDF3;--chiaro:#B8C4CE;--grigio:#8593a0;
+  --acqua:#2fd3b5;--acqua2:#52e0c6;--rosso:#ff5d6c;--ambra:#f5b942;--blu:#4aa8ff;
+  --sans:"Archivo",system-ui,sans-serif;--mono:"Plex Mono",ui-monospace,Consolas,monospace;
+  --larg:1240px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--carta);color:var(--inchiostro);color-scheme:dark;font:400 18px/1.55 var(--sans);font-stretch:100%}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--fondo);color:var(--testo);font:400 18px/1.55 var(--sans);font-stretch:100%}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--scope);text-underline-offset:3px;text-decoration-thickness:1px}
+a{color:var(--acqua);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--scope);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--acqua);outline-offset:3px;border-radius:3px}
 .dentro{max-width:var(--larg);margin:0 auto;padding:0 28px}
-h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.02}
-h1{font-size:clamp(44px,7.2vw,96px);letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.2vw,54px)}
-h3{font-size:24px;line-height:1.15;font-stretch:112%}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:125%;line-height:1}
 p{margin:0 0 1em;max-width:62ch}
-.salta{position:absolute;left:-999px;top:8px;background:var(--scope);color:#04211b;padding:8px 14px;z-index:9}
+.salta{position:absolute;left:-999px;top:8px;background:var(--acqua);color:#04211b;padding:8px 14px;z-index:9}
 .salta:focus{left:8px}
 
-/* ---- testata */
-.testata{display:flex;align-items:center;gap:28px;padding:22px 0}
-.marchio{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:22px;color:var(--inchiostro);text-decoration:none;letter-spacing:.06em}
+/* ---------- testata */
+.testata{display:flex;align-items:center;gap:28px;padding:20px 0;position:relative;z-index:2}
+.marchio{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:22px;color:var(--testo);text-decoration:none;letter-spacing:.08em}
 .marchio img{width:34px;height:34px;border-radius:7px}
 .testata nav{display:flex;gap:22px;margin-left:auto;font-size:16px}
-.testata nav a{color:var(--inchiostro);text-decoration:none}
-.testata nav a:hover{text-decoration:underline}
-.lingua{display:flex;border:1px solid var(--riga);border-radius:6px;overflow:hidden}
+.testata nav a{color:var(--chiaro);text-decoration:none}
+.testata nav a:hover{color:var(--testo)}
+.lingua{display:flex;border:1px solid var(--bordo);border-radius:6px;overflow:hidden}
 .lingua button{font:600 14px var(--sans);background:none;border:0;padding:6px 10px;color:var(--grigio);cursor:pointer}
-.lingua button.on{background:var(--scope);color:#04211b}
-@media (max-width:820px){.testata nav{display:none}.lingua{margin-left:auto}}
+.lingua button.on{background:var(--acqua);color:#04211b}
+@media (max-width:860px){.testata nav{display:none}.lingua{margin-left:auto}}
 
-/* ---- apertura */
-.apertura{padding:56px 0 0}
-.apertura h1{max-width:13ch}
-.sotto{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:end;margin-top:36px}
-.sotto p{font-size:21px;color:#B8C4CE}
-@media (max-width:900px){.sotto{grid-template-columns:1fr;gap:28px}}
-
-.scarica{background:var(--scope);color:#04211b;text-decoration:none;display:inline-flex;align-items:center;gap:14px;padding:18px 26px 18px 22px;border-radius:8px;font-weight:700;font-size:20px;font-stretch:110%;box-shadow:0 2px 0 #1a8f7c}
-.scarica:hover{background:#52e0c6;text-decoration:none}
-.scarica small{display:block;font:400 14px var(--sans);opacity:.85;font-stretch:100%}
+/* ---------- apertura: il titolo e lo schermo vero, grande */
+.apertura{position:relative;padding:40px 0 0}
+.apertura::before{content:"";position:absolute;inset:-120px 0 auto 0;height:900px;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 55% at 70% 30%,rgba(47,211,181,.13),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(255,93,108,.08),transparent 70%)}
+.apertura .dentro{position:relative;z-index:1}
+.h1{font-size:clamp(48px,8.6vw,132px);letter-spacing:-.035em;line-height:.92;max-width:11ch}
+.h1 span{display:block}
+.h1 .seconda{color:var(--acqua)}
+.sotto{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:end;margin-top:34px}
+.sotto p{font-size:21px;line-height:1.5;color:var(--chiaro);margin:0}
+@media (max-width:940px){.sotto{grid-template-columns:1fr;gap:26px}}
+.azioni{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.scarica{background:var(--acqua);color:#04211b;text-decoration:none;display:inline-flex;align-items:center;gap:14px;padding:18px 26px 18px 22px;border-radius:10px;font-weight:700;font-size:20px;font-stretch:110%;box-shadow:0 0 0 1px rgba(47,211,181,.4),0 10px 40px -10px rgba(47,211,181,.55)}
+.scarica:hover{background:var(--acqua2);text-decoration:none}
+.scarica small{display:block;font:400 14px var(--sans);opacity:.8;font-stretch:100%}
 .scarica svg{flex:none}
-.altro{font-size:15px;color:var(--grigio);margin-top:12px}
-.altro a{color:var(--grigio)}
+.altro{font-size:15px;color:var(--grigio)}
+.altro a{color:var(--chiaro)}
 
-/* ---- il nastro: la riga decodificata, con il Morse sopra ogni lettera */
-.nastro{margin:64px 0 0;background:var(--carta2);border-top:1px solid var(--riga);border-bottom:1px solid var(--riga);padding:26px 0 22px;overflow:hidden}
-.nastro .dentro{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.schermo{position:relative;margin:64px auto 0;width:min(1500px,calc(100vw - 32px))}
+.schermo .vetro{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2b4b4a;
+  box-shadow:0 0 0 1px rgba(47,211,181,.15),0 40px 120px -30px rgba(47,211,181,.35),0 30px 80px -20px rgba(0,0,0,.8)}
+.schermo .vetro img{width:100%}
+.schermo figcaption{color:var(--grigio);font-size:15px;margin:16px auto 0;max-width:var(--larg);padding:0 28px}
+/* i punti sullo schermo: cosa stai guardando */
+.punto{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.punto i{display:block;width:16px;height:16px;border-radius:50%;background:var(--acqua);box-shadow:0 0 0 5px rgba(47,211,181,.25),0 0 18px rgba(47,211,181,.8)}
+.punto span{position:absolute;white-space:nowrap;font:600 14px/1.25 var(--sans);font-stretch:105%;background:rgba(8,14,20,.92);color:var(--testo);border:1px solid #2f6a62;border-radius:8px;padding:8px 11px;top:50%;transform:translateY(-50%)}
+.punto.d span{left:28px}.punto.s span{right:28px}
+.punto span::before{content:"";position:absolute;top:50%;width:14px;height:1px;background:#2f6a62}
+.punto.d span::before{left:-15px}.punto.s span::before{right:-15px}
+.punto.scompare{opacity:0}
+@media (max-width:1000px){.punto{display:none}}
+.leggenda{display:none;list-style:none;padding:0;margin:14px 0 0}
+.leggenda li{padding:6px 0 6px 22px;position:relative;color:var(--chiaro);font-size:16px}
+.leggenda li::before{content:"";position:absolute;left:3px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--acqua)}
+@media (max-width:1000px){.leggenda{display:block}}
+
+/* ---------- il nastro */
+.nastro{margin:90px 0 0;background:var(--pannello);border-top:1px solid var(--riga);border-bottom:1px solid var(--riga);padding:28px 0 22px;overflow:hidden}
+.nastro .dentro{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start}
 .nastro .chi{font:500 14px/1.35 var(--mono);color:var(--grigio);padding-top:22px}
-.nastro .chi b{display:block;color:var(--inchiostro);font-weight:500;font-size:16px}
+.nastro .chi b{display:block;color:var(--testo);font-weight:500;font-size:16px}
 .righe{min-height:150px}
-.rg{display:flex;flex-wrap:wrap;gap:6px .62em;margin-bottom:14px;font:500 clamp(26px,3.4vw,40px)/1.1 var(--mono)}
+.rg{display:flex;flex-wrap:wrap;gap:6px .62em;margin-bottom:14px;font:500 clamp(26px,3.4vw,42px)/1.1 var(--mono);color:#5cc8ff}
 .pa{display:flex}
-.pa.nom{color:var(--qsl)}
+.pa.nom{color:var(--rosso)}
 .ch{display:flex;flex-direction:column;align-items:center;min-width:.62em}
-/* il segno del tasto sopra ogni lettera: punto corto, linea lunga, come sulla striscia di carta */
 .mo{display:flex;gap:2px;height:14px;align-items:center;white-space:nowrap;padding:0 2px}
-.mo i{display:block;height:4px;width:3px;border-radius:1px;background:var(--scope)}
+.mo i{display:block;height:4px;width:3px;border-radius:1px;background:currentColor;opacity:.85}
 .mo i.l{width:9px}
 .le{white-space:pre}
-.cursore{display:inline-block;width:.55em;height:1em;background:var(--inchiostro);vertical-align:-.12em;animation:lamp 1s steps(1) infinite}
+.cursore{display:inline-block;width:.55em;height:1em;background:var(--testo);vertical-align:-.12em;animation:lamp 1s steps(1) infinite}
 @keyframes lamp{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cursore{animation:none}}
 @media (max-width:700px){.nastro .dentro{grid-template-columns:1fr;gap:4px}.nastro .chi{padding-top:0}}
 
-/* ---- lo schermo dell'app */
-.schermo{background:var(--notte);border-bottom:1px solid var(--riga);padding:56px 0 64px;margin-top:0}
-.schermo figure{margin:0}
-.schermo img{width:100%;border-radius:6px;border:1px solid #24323D}
-.schermo figcaption{color:#9AABB8;font-size:15px;margin-top:14px;max-width:none}
+/* ---------- il manifesto */
+.manifesto{padding-top:120px;padding-bottom:40px}
+.manifesto h2{font-size:clamp(40px,6.4vw,96px);letter-spacing:-.03em;line-height:.95;max-width:14ch}
+.manifesto h2 span{display:block}
+.manifesto h2 span:nth-child(2){color:var(--chiaro)}
+.manifesto h2 span:nth-child(3){color:var(--acqua)}
+.manifesto p{font-size:21px;color:var(--chiaro);margin-top:34px;max-width:58ch}
+.manifesto p b{color:var(--rosso);font-weight:600}
 
-/* ---- il registro delle funzioni: colonna dei titoli a sinistra, come un log */
-.registro{padding:96px 0 40px}
-.registro>.dentro>h2{max-width:16ch;margin-bottom:12px}
-.registro>.dentro>p.intro{font-size:20px;color:#B8C4CE;margin-bottom:56px}
-.voce{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:44px 0;border-top:1px solid var(--riga)}
-.voce .campo{font-weight:700;font-stretch:112%;font-size:17px;color:var(--grigio);padding-top:6px}
-.voce h3{margin-bottom:16px;max-width:30ch}
-.voce ul{margin:0 0 4px;padding:0;list-style:none;max-width:62ch}
-.voce li{padding:7px 0 7px 22px;position:relative}
-.voce li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:3px;background:var(--scope);border-radius:2px}
-.voce .foto{margin-top:26px;border-radius:6px;border:1px solid #2a3946;background:var(--notte)}
-.voce .foto.mezza{max-width:min(100%,720px)}
-.duefoto{display:flex;gap:18px;margin-top:26px;align-items:flex-start}
-.duefoto img{width:calc(50% - 9px);max-width:300px;border-radius:14px;border:1px solid #2a3946}
-@media (max-width:820px){.voce{grid-template-columns:1fr;gap:6px;padding:34px 0}}
+/* ---------- capitoli: testo e dettaglio dello schermo, alternati */
+.capitolo{padding:110px 0 30px}
+.capitolo .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:center}
+.capitolo.inv .dentro{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.capitolo.inv .testo{order:2}
+.capitolo h2{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.025em;line-height:.98;margin-bottom:24px}
+.capitolo p{font-size:19px;color:var(--chiaro)}
+.capitolo .foto img{border-radius:12px;border:1px solid var(--bordo);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.capitolo .foto .seconda{margin-top:18px}
+.capitolo.largo .dentro{grid-template-columns:1fr;gap:34px}
+.capitolo.largo .testo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.capitolo.largo .testo p{margin:0}
+.mappa{display:flex;justify-content:center}
+.mappa img{max-height:560px;width:auto}
+@media (max-width:900px){.capitolo .dentro,.capitolo.inv .dentro,.capitolo.largo .testo{grid-template-columns:1fr;gap:30px}.capitolo.inv .testo{order:0}.capitolo{padding:76px 0 20px}}
 
-/* ---- scarica */
-.sezscarica{background:var(--carta2);border-top:1px solid var(--riga);border-bottom:1px solid var(--riga);color:#E6ECEF;padding:88px 0}
-.sezscarica h2{color:#fff;margin-bottom:12px}
-.sezscarica p{color:#B9C6CF}
-.sezscarica a{color:var(--scope)}
-.sezscarica a.scarica{color:#04211b}
+/* ---------- trasmissione: grande */
+.tx{padding:120px 0 40px}
+.tx h2{font-size:clamp(40px,6vw,88px);letter-spacing:-.03em;margin-bottom:22px}
+.tx .intro{font-size:20px;color:var(--chiaro);max-width:60ch}
+.tx figure{margin:40px auto 0;width:min(1500px,calc(100vw - 32px))}
+.tx figure img{border-radius:12px;border:1px solid var(--bordo)}
+.punti3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--riga)}
+.punti3 div{padding:22px 24px 6px 0}
+.punti3 b{display:block;font-stretch:112%;font-size:18px;margin-bottom:6px}
+.punti3 span{color:var(--grigio);font-size:16px;line-height:1.45;display:block}
+@media (max-width:900px){.punti3{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.punti3{grid-template-columns:1fr}}
+
+/* ---------- ancora: cluster, remoto, rtty */
+.ancora{padding-top:110px;padding-bottom:40px}
+.ancora h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.025em;margin-bottom:40px}
+.tre{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.tre .voce{border-top:1px solid var(--riga);padding:24px 0}
+.tre .voce h3{font-size:24px;font-stretch:115%;margin-bottom:10px}
+.tre .voce p{color:var(--chiaro);font-size:17.5px;margin:0}
+.telefoni{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.telefoni img{width:calc(50% - 9px);max-width:290px;border-radius:22px;border:1px solid var(--bordo);box-shadow:0 30px 70px -25px rgba(47,211,181,.3)}
+.telefoni img:last-child{margin-top:60px}
+@media (max-width:900px){.tre{grid-template-columns:1fr}}
+
+/* ---------- scarica */
+.sezscarica{margin-top:110px;background:var(--pannello);border-top:1px solid var(--riga);border-bottom:1px solid var(--riga);padding:96px 0}
+.sezscarica h2{font-size:clamp(40px,5.4vw,80px);letter-spacing:-.03em;margin-bottom:16px}
+.sezscarica .intro{color:var(--chiaro);font-size:19px}
 .grscarica{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;margin-top:40px}
 @media (max-width:900px){.grscarica{grid-template-columns:1fr}}
-.pacco{background:var(--carta);border:1px solid #2a3946;border-radius:8px;padding:26px}
+.pacco{background:var(--fondo);border:1px solid var(--bordo);border-radius:12px;padding:28px}
 .pacco .ver{font:500 15px var(--mono);color:var(--ambra);margin-bottom:6px}
-.pacco h3{color:#fff;margin-bottom:6px}
-.pacco .det{color:#9AABB8;font-size:15px;margin:0 0 20px}
+.pacco h3{font-size:24px;font-stretch:112%;margin-bottom:6px}
+.pacco .det{color:var(--grigio);font-size:15px;margin:0 0 20px}
 .file{list-style:none;margin:22px 0 0;padding:0;font-size:15px}
-.file li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #2A3944}
-.file li span{color:#8396A4;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.file li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--riga)}
+.file li span{color:var(--grigio);font-family:var(--mono);font-size:13px;white-space:nowrap}
 .req{list-style:none;padding:0;margin:0}
-.req li{padding:10px 0;border-top:1px solid #2A3944}
+.req li{padding:10px 0;border-top:1px solid var(--riga);color:var(--chiaro)}
 .req li:first-child{border-top:0}
-.verifica{margin-top:28px;font-size:15px}
-.verifica code{display:block;background:#0B141B;border:1px solid #2A3944;border-radius:6px;padding:12px 14px;font:13px/1.5 var(--mono);color:#CFE0EC;overflow-x:auto;white-space:pre;margin:10px 0}
-.copia{font:600 14px var(--sans);background:none;border:1px solid #4B5E6C;color:#E6ECEF;border-radius:6px;padding:7px 12px;cursor:pointer}
-.copia:hover{border-color:#9CC8EC}
-.errore{border-left:3px solid var(--ambra);padding:6px 0 6px 14px;color:#E6ECEF}
+.verifica{margin-top:28px;font-size:15px;color:var(--chiaro)}
+.verifica code{display:block;background:#070b10;border:1px solid var(--riga);border-radius:6px;padding:12px 14px;font:13px/1.5 var(--mono);color:#CFE0EC;overflow-x:auto;white-space:pre;margin:10px 0}
+.copia{font:600 14px var(--sans);background:none;border:1px solid var(--bordo);color:var(--testo);border-radius:6px;padding:7px 12px;cursor:pointer}
+.copia:hover{border-color:var(--acqua)}
+.errore{border-left:3px solid var(--ambra);padding:6px 0 6px 14px}
 
-/* ---- novita' */
-.novita{padding-top:88px;padding-bottom:72px}
-.novita h2{margin-bottom:34px}
-.rel{border-top:1px solid var(--riga);padding:28px 0}
-.rel header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:14px}
+/* ---------- novita' */
+.novita{padding-top:96px;padding-bottom:72px}
+.novita h2{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.025em;margin-bottom:30px}
+.rel{border-top:1px solid var(--riga);padding:26px 0}
+.rel header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
 .rel header b{font-stretch:118%;font-size:22px}
 .rel header time{color:var(--grigio);font-size:15px}
-.rel .corpo{max-width:72ch;font-size:16.5px}
-.rel .corpo h4{font-size:16px;margin:16px 0 6px;font-stretch:112%}
+.rel .corpo{max-width:72ch;font-size:16.5px;color:var(--chiaro)}
+.rel .corpo h4{font-size:16px;margin:16px 0 6px;font-stretch:112%;color:var(--testo)}
 .rel .corpo ul{padding-left:20px;margin:6px 0}
 .rel .corpo li{margin:3px 0}
 .rel .corpo p{margin:0 0 .6em}
-.rel .corpo pre{white-space:pre-wrap;font:14px/1.5 var(--mono);background:var(--carta2);padding:12px;border-radius:6px}
+.rel .corpo pre{white-space:pre-wrap;font:14px/1.5 var(--mono);background:var(--pannello);padding:12px;border-radius:6px}
 details.rel summary{cursor:pointer;list-style:none}
 details.rel summary::-webkit-details-marker{display:none}
 details.rel summary header{margin:0}
-details.rel summary header::after{content:"+";font-weight:700;color:var(--scope);margin-left:auto;font-size:22px}
+details.rel summary header::after{content:"+";font-weight:700;color:var(--acqua);margin-left:auto;font-size:22px}
 details.rel[open] summary header::after{content:"\2212"}
-details.rel[open] summary{margin-bottom:14px}
+details.rel[open] summary{margin-bottom:12px}
 .tutte{display:inline-block;margin-top:18px}
 
 footer{border-top:1px solid var(--riga);padding:34px 0 48px;font-size:15px;color:var(--grigio)}
 footer .dentro{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-footer .firma{font-family:var(--mono);color:var(--inchiostro)}
-.nascosto{display:none!important}
-.voce>div,.grscarica>div,.sotto>*,.nastro .dentro>*{min-width:0}
-html,body{overflow-x:hidden}
+footer .firma{font-family:var(--mono);color:var(--testo)}
+.voce>div,.grscarica>div,.sotto>*,.nastro .dentro>*,.capitolo .dentro>*,.tre>*{min-width:0}
 </style>
 </head>
 <body>
 <a class="salta" href="#scarica" data-t="salta">Vai al download</a>
 
+<div class="apertura">
 <header class="dentro testata">
   <a class="marchio" href="#" aria-label="NXCW"><img src="assets/img/nxcw-icon.svg" alt="">NXCW</a>
   <nav aria-label="Sezioni">
-    <a href="#funzioni" data-t="nav_f">Cosa fa</a>
+    <a href="#come" data-t="nav_f">Come legge</a>
+    <a href="#tx" data-t="nav_t">Trasmissione</a>
     <a href="#remoto" data-t="nav_r">Remoto</a>
     <a href="#scarica" data-t="nav_s">Scarica</a>
-    <a href="#novita" data-t="nav_n">Novità</a>
   </nav>
   <div class="lingua" role="group" aria-label="Lingua"><button data-l="it">IT</button><button data-l="en">EN</button></div>
 </header>
 
 <main>
-<section class="apertura dentro">
-  <h1 data-t="h1">Il CW vero, scritto mentre lo ascolti.</h1>
+<section class="dentro" aria-labelledby="titolo">
+  <h1 class="h1" id="titolo"><span data-t="h1a">Il prossimo passo</span><span class="seconda" data-t="h1b">della decodifica CW.</span></h1>
   <div class="sotto">
-    <p data-t="sub">NXCW ascolta la tua radio e scrive il CW e l'RTTY di tutta la banda, una riga per ogni stazione. Segue il QSO che scegli, riconosce i nominativi, compila il log e trasmette. E tutto questo lo hai anche sul telefono.</p>
-    <div>
+    <p data-t="sub">NXCW non si limita a trasformare punti e linee in lettere: ascolta la banda come un operatore esperto. Separa le stazioni, capisce chi chiama e chi risponde, riconosce i nominativi e li conferma con gli skimmer di tutto il mondo. Il tasto verticale, il bug, il QSB, il pile-up: te lo scrive mentre lo ascolti.</p>
+    <div class="azioni">
       <a class="scarica" id="btn1" href="#scarica"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg><span><span data-t="dl_win">Scarica per Windows</span><small id="btn1v">Windows 10 e 11, 64 bit</small></span></a>
       <div class="altro" id="altro1"></div>
     </div>
   </div>
 </section>
+
+<figure class="schermo">
+  <div class="vetro">
+    <img src="assets/img/swl.webp" width="1920" height="873" alt="" id="img_swl" fetchpriority="high">
+    <div class="punto d" style="left:17.5%;top:7.5%"><i></i><span data-t="p1">Ogni stazione in banda, la sua riga</span></div>
+    <div class="punto d" style="left:34.5%;top:31%"><i></i><span data-t="p2">Chi chiama, riconosciuto e confermato dagli skimmer</span></div>
+    <div class="punto d" style="left:47%;top:62%"><i></i><span data-t="p3">Sopra ogni parola, il Morse che ha sentito</span></div>
+    <div class="punto s" style="left:86%;top:30%"><i></i><span data-t="p4">Dove arriva il segnale, adesso</span></div>
+  </div>
+  <figcaption><span data-t="cap">Schermata vera, 16 dicembre: SV9MBH da Creta chiama CQ sui 40 metri a 30 wpm, e NXCW lo segue dalla prima chiamata.</span>
+    <ul class="leggenda"><li data-t="p1">Ogni stazione in banda, la sua riga</li><li data-t="p2">Chi chiama, riconosciuto e confermato dagli skimmer</li><li data-t="p3">Sopra ogni parola, il Morse che ha sentito</li><li data-t="p4">Dove arriva il segnale, adesso</li></ul>
+  </figcaption>
+</figure>
+</div>
 
 <div class="nastro" aria-label="Esempio di decodifica" data-ta="nastro_aria">
   <div class="dentro">
@@ -200,79 +257,55 @@ html,body{overflow-x:hidden}
   </div>
 </div>
 
-<section class="schermo">
+<section class="manifesto dentro" id="come">
+  <h2><span data-t="m1">Non indovina.</span><span data-t="m2">Ascolta, confronta,</span><span data-t="m3">conferma.</span></h2>
+  <p id="mp"></p>
+</section>
+
+<section class="capitolo largo">
   <div class="dentro">
-    <figure>
-      <img src="assets/img/tx.webp" width="1600" height="744" alt="" id="img_tx">
-      <figcaption data-t="cap_tx">Un QSO vero con SM5HQN a 18 wpm: sopra la ricezione, sotto quello che stai trasmettendo, a destra radio e velocità. Le lettere sbagliate restano visibili: NXCW non le nasconde.</figcaption>
-    </figure>
+    <div class="testo"><h2 data-t="a_h">Tutta la banda. Una riga per ogni stazione.</h2><p data-t="a_p">In MULTI NXCW legge insieme ogni segnale nella finestra della radio e a ciascuno dà la sua riga, con nota, velocità e nominativo appena lo sente. Sposti lo scope dove vuoi e la radio resta ferma; un clic, e sei sulla stazione.</p></div>
+    <div class="foto"><img src="assets/img/z-banda.webp" width="1376" height="208" alt="" loading="lazy"></div>
   </div>
 </section>
 
-<section class="registro" id="funzioni">
+<section class="capitolo">
   <div class="dentro">
-    <h2 data-t="f_h">Cosa fa, una cosa per volta.</h2>
-    <p class="intro" data-t="f_p">Tutte le immagini sono schermate vere, prese in stazione durante QSO veri.</p>
+    <div class="testo"><h2 data-t="b_h">Capisce il QSO, non solo le lettere.</h2><p data-t="b_p">Chiamata, rapporti, nome e QTH, saluti: le fasi si accendono mentre succedono. Accanto, il corrispondente con nome, città e bandiera da HamQTH. Sotto, i passaggi in ordine, ognuno con chi lo ha trasmesso. I nominativi diventano rossi solo quando la rete degli skimmer li ha sentiti davvero.</p></div>
+    <div class="foto"><img src="assets/img/z-qso.webp" width="1040" height="245" alt="" loading="lazy"><img class="seconda" src="assets/img/z-trascrizione.webp" width="1040" height="410" alt="" loading="lazy"></div>
+  </div>
+</section>
 
-    <article class="voce">
-      <div class="campo" data-t="v1c">Ricezione</div>
-      <div>
-        <h3 data-t="v1h">Ogni passaggio la sua riga, con chi lo ha trasmesso.</h3>
-        <ul id="v1l"></ul>
-        <img class="foto mezza" src="assets/img/dett-trascrizione.webp" width="1197" height="340" alt="" loading="lazy">
-      </div>
-    </article>
+<section class="capitolo inv">
+  <div class="dentro">
+    <div class="testo"><h2 data-t="c_h">Sai dove arriva il segnale.</h2><p data-t="c_p">La mappa mette le due stazioni, la distanza e gli skimmer che le stanno sentendo in questo momento, con il lobo della propagazione stimato dagli spot. Capisci al volo se il tuo corrispondente ti sente, prima ancora di rispondere.</p></div>
+    <div class="foto mappa"><img src="assets/img/z-mappa.webp" width="402" height="650" alt="" loading="lazy"></div>
+  </div>
+</section>
 
-    <article class="voce">
-      <div class="campo" data-t="v2c">Banda e waterfall</div>
-      <div>
-        <h3 data-t="v2h">Tutta la banda davanti, senza toccare la manopola.</h3>
-        <ul id="v2l"></ul>
-        <img class="foto" src="assets/img/banda.webp" width="1600" height="721" alt="" loading="lazy">
-      </div>
-    </article>
+<section class="tx" id="tx">
+  <div class="dentro">
+    <h2 data-t="t_h">Poi tocca a te.</h2>
+    <p class="intro" data-t="t_p">Quando rispondi, NXCW trasmette con la tua radio. Scrivi mentre il CW esce e quello che correggi in tempo parte corretto.</p>
+  </div>
+  <figure><img src="assets/img/tx.webp" width="1600" height="744" alt="" loading="lazy"></figure>
+  <div class="dentro">
+    <div class="punti3" id="punti3"></div>
+  </div>
+</section>
 
-    <article class="voce">
-      <div class="campo" data-t="v3c">Il QSO</div>
-      <div>
-        <h3 data-t="v3h">Chi chiama, chi risponde, e dove si trova.</h3>
-        <ul id="v3l"></ul>
-        <img class="foto" src="assets/img/qso.webp" width="1600" height="744" alt="" loading="lazy">
-      </div>
-    </article>
-
-    <article class="voce">
-      <div class="campo" data-t="v4c">Trasmissione e log</div>
-      <div>
-        <h3 data-t="v4h">Quando tocca a te, trasmette con la tua radio.</h3>
-        <ul id="v4l"></ul>
-      </div>
-    </article>
-
-    <article class="voce">
-      <div class="campo" data-t="v5c">Cluster ed eQSL</div>
-      <div>
-        <h3 data-t="v5h">Lo spot parte da solo, e sai se è arrivato davvero.</h3>
-        <ul id="v5l"></ul>
-        <img class="foto" src="assets/img/cluster.webp" width="1600" height="744" alt="" loading="lazy">
-      </div>
-    </article>
-
-    <article class="voce" id="remoto">
-      <div class="campo" data-t="v6c">Remoto</div>
-      <div>
-        <h3 data-t="v6h">La stazione in tasca, anche in 4G.</h3>
-        <ul id="v6l"></ul>
-        <div class="duefoto"><img src="assets/img/telefono-qso.webp" alt="" loading="lazy"><img src="assets/img/telefono-rx.webp" alt="" loading="lazy"></div>
-      </div>
-    </article>
+<section class="ancora dentro" id="remoto">
+  <h2 data-t="r_h">E ovunque tu sia.</h2>
+  <div class="tre">
+    <div id="tre"></div>
+    <div class="telefoni"><img src="assets/img/telefono-qso.webp" alt="" loading="lazy"><img src="assets/img/telefono-rx.webp" alt="" loading="lazy"></div>
   </div>
 </section>
 
 <section class="sezscarica" id="scarica">
   <div class="dentro">
     <h2 data-t="s_h">Scarica NXCW</h2>
-    <p data-t="s_p">Un solo installatore con tutto dentro: niente da scaricare dopo, si installa anche senza internet. Gli aggiornamenti li propone NXCW da solo.</p>
+    <p class="intro" data-t="s_p">Un solo installatore con tutto dentro: niente da scaricare dopo, si installa anche senza internet. Gli aggiornamenti li propone NXCW da solo.</p>
     <div class="grscarica">
       <div>
         <div class="pacco" id="pacco">
@@ -285,7 +318,7 @@ html,body{overflow-x:hidden}
         <div id="err"></div>
       </div>
       <div>
-        <h3 style="color:#fff;margin-bottom:12px" data-t="r_h">Cosa ti serve</h3>
+        <h3 style="font-size:24px;font-stretch:112%;margin-bottom:12px" data-t="q_h">Cosa ti serve</h3>
         <ul class="req" id="req"></ul>
         <div class="verifica" id="verifica">
           <span data-t="ver_t">Per controllare che il file sia integro, in PowerShell:</span>
@@ -312,70 +345,60 @@ html,body{overflow-x:hidden}
     <a id="ghlink" href="#">GitHub</a>
   </div>
 </footer>
-
 <script>
 "use strict";
-const VER_PAGINA="0.36.R27";   // la versione la scrive lo script di rilascio quando carica la pagina
-const REPO="";                // vuoto = dall'indirizzo di GitHub Pages
+const VER_PAGINA="0.36.R27";
+const REPO="";
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 function repo(){if(q.get("repo"))return q.get("repo");if(REPO)return REPO;
   const h=location.hostname.match(/^([^.]+)\.github\.io$/i);if(h){const p=location.pathname.split("/").filter(Boolean)[0];return h[1]+"/"+(p||(h[1]+".github.io"))}return""}
 const R=repo(),GH=R?"https://github.com/"+R:"https://github.com";
-
 const T={
-it:{salta:"Vai al download",nav_f:"Cosa fa",nav_r:"Remoto",nav_s:"Scarica",nav_n:"Novità",nastro_aria:"Esempio di decodifica",
- h1:"Il CW vero, scritto mentre lo ascolti.",
- sub:"NXCW ascolta la tua radio e scrive il CW e l'RTTY di tutta la banda, una riga per ogni stazione. Segue il QSO che scegli, riconosce i nominativi, compila il log e trasmette. E tutto questo lo hai anche sul telefono.",
+it:{salta:"Vai al download",nav_f:"Come legge",nav_t:"Trasmissione",nav_r:"Remoto",nav_s:"Scarica",nav_n:"Novità",nastro_aria:"Esempio di decodifica",
+ h1a:"Il prossimo passo",h1b:"della decodifica CW.",
+ sub:"NXCW non si limita a trasformare punti e linee in lettere: ascolta la banda come un operatore esperto. Separa le stazioni, capisce chi chiama e chi risponde, riconosce i nominativi e li conferma con gli skimmer di tutto il mondo. Il tasto verticale, il bug, il QSB, il pile-up: te lo scrive mentre lo ascolti.",
  dl_win:"Scarica per Windows",win:"Windows 10 e 11, 64 bit",
- cap_tx:"Un QSO vero con SM5HQN a 18 wpm: sopra la ricezione, sotto quello che stai trasmettendo, a destra radio e velocità. Le lettere sbagliate restano visibili: NXCW non le nasconde.",
- f_h:"Cosa fa, una cosa per volta.",f_p:"Tutte le immagini sono schermate vere, prese in stazione durante QSO veri.",
- v1c:"Ricezione",v1h:"Ogni passaggio la sua riga, con chi lo ha trasmesso.",
- v1l:["CW a mano, con il bug o da keyer, lento o veloce; RTTY a 45,45, 50, 75 e 100 baud","Sopra ogni parola il Morse che NXCW ha sentito: vedi tu dove è sicuro e dove no","Nominativi in rosso, confermati dagli skimmer di RBN e PSK Reporter","Il gergo del CW resta gergo: GL 73 TU EE non diventa un nominativo"],
- v2c:"Banda e waterfall",v2h:"Tutta la banda davanti, senza toccare la manopola.",
- v2l:["MULTI legge insieme tutte le stazioni nella finestra della radio, SINGOLO segue solo il tuo QSO","Lo scope della radio si sposta dove guardi tu, nitido anche lontano dalla frequenza della radio, e la radio resta ferma","Col mouse un clic porta la radio sulla stazione; dal telefono il primo tocco segna il punto, il secondo sintonizza"],
- v3c:"Il QSO",v3h:"Chi chiama, chi risponde, e dove si trova.",
- v3l:["Le fasi si accendono mentre succedono: chiamata, rapporti, nome e QTH, saluti","Nome, QTH e foto del corrispondente da HamQTH","Mappa con le due stazioni, la distanza e gli skimmer che le sentono"],
- v4c:"Trasmissione e log",v4h:"Quando tocca a te, trasmette con la tua radio.",
- v4l:["Scrivi mentre trasmetti: quello che correggi in tempo parte corretto","Macro come interruttori: un secondo clic toglie la macro sbagliata","Potenza, ROS, tensione e lancetta dalla radio anche in trasmissione","Icom e Yaesu collegate da sole: niente porte da scegliere, niente menu della radio","Log con ADIF, Excel e Cabrillo; i campi del QSO si compilano da soli"],
- v5c:"Cluster ed eQSL",v5h:"Lo spot parte da solo, e sai se è arrivato davvero.",
- v5l:["Gli spot del cluster con i paesi e le bande nuove per il tuo log; un clic e la radio è lì","Dopo ogni QSO lo spot parte da solo. Diventa verde solo quando si vede in rete; se un nodo lo trattiene, NXCW lo manda da un altro","Un link apre DXWatch proprio sul DX che hai spottato","La eQSL parte dopo ogni QSO; senza internet aspetta in coda"],
- v6c:"Remoto",v6h:"La stazione in tasca, anche in 4G.",
- v6l:["Dal telefono o da un altro PC vedi, ascolti e trasmetti come in stazione","Nessuna app e nessuna VPN: inquadri un QR la prima volta, poi resta un'icona","Se la rete cade, si ricollega da solo in pochi secondi"],
+ p1:"Ogni stazione in banda, la sua riga",p2:"Chi chiama, riconosciuto e confermato dagli skimmer",p3:"Sopra ogni parola, il Morse che ha sentito",p4:"Dove arriva il segnale, adesso",
+ cap:"Schermata vera, 16 dicembre: SV9MBH da Creta chiama CQ sui 40 metri a 30 wpm, e NXCW lo segue dalla prima chiamata.",
+ m1:"Non indovina.",m2:"Ascolta, confronta,",m3:"conferma.",
+ mp:"Ogni parola porta sopra il Morse che NXCW ha davvero sentito: più è luminoso, più è sicuro. I <b>nominativi</b> diventano rossi solo quando la rete degli skimmer li conferma. Il gergo resta gergo: GL 73 TU EE non diventa mai un nominativo. E quello che non è sicuro, NXCW te lo fa vedere invece di nasconderlo.",
+ a_h:"Tutta la banda. Una riga per ogni stazione.",a_p:"In MULTI NXCW legge insieme ogni segnale nella finestra della radio e a ciascuno dà la sua riga, con nota, velocità e nominativo appena lo sente. Sposti lo scope dove vuoi e la radio resta ferma; un clic, e sei sulla stazione.",
+ b_h:"Capisce il QSO, non solo le lettere.",b_p:"Chiamata, rapporti, nome e QTH, saluti: le fasi si accendono mentre succedono. Accanto, il corrispondente con nome, città e bandiera da HamQTH. Sotto, i passaggi in ordine, ognuno con chi lo ha trasmesso. I nominativi diventano rossi solo quando la rete degli skimmer li ha sentiti davvero.",
+ c_h:"Sai dove arriva il segnale.",c_p:"La mappa mette le due stazioni, la distanza e gli skimmer che le stanno sentendo in questo momento, con il lobo della propagazione stimato dagli spot. Capisci al volo se il tuo corrispondente ti sente, prima ancora di rispondere.",
+ t_h:"Poi tocca a te.",t_p:"Quando rispondi, NXCW trasmette con la tua radio. Scrivi mentre il CW esce e quello che correggi in tempo parte corretto.",
+ pt:[["Macro come interruttori","Un clic la accende, il secondo la toglie: la macro sbagliata sparisce senza cancellare a mano."],["La radio sotto controllo","Potenza, ROS, tensione e lancetta dalla radio anche in trasmissione."],["Icom e Yaesu, da sole","Porta e velocità le trova NXCW: niente da scegliere, niente menu della radio."],["Il log si scrive da solo","Nominativo, rapporti, nome e QTH dal QSO. ADIF, Excel e Cabrillo."]],
+ r_h:"E ovunque tu sia.",
+ tr:[["La stazione in tasca","Dal telefono o da un altro PC vedi, ascolti e trasmetti come in stazione, anche in 4G. Nessuna app, nessuna VPN: inquadri un QR la prima volta, poi resta un'icona."],["Lo spot parte da solo, e arriva davvero","Dopo ogni QSO lo spot va al cluster e diventa verde solo quando si vede in rete; se un nodo lo trattiene, NXCW lo manda da un altro. La eQSL parte da sola."],["Anche l'RTTY","45,45, 50, 75 e 100 baud, con la stessa trascrizione a passaggi e lo stesso log."]],
  s_h:"Scarica NXCW",s_p:"Un solo installatore con tutto dentro: niente da scaricare dopo, si installa anche senza internet. Gli aggiornamenti li propone NXCW da solo.",
- s_win:"Windows 10 e 11, 64 bit",dl_inst:"Scarica l'installatore",
- r_h:"Cosa ti serve",r:["Un PC con Windows 10 o 11 a 64 bit","L'audio della radio nel PC: il cavo USB della radio o una scheda audio","Per sintonizzare e trasmettere, il cavo CAT. Con Icom e Yaesu NXCW trova da solo porta e velocità","Internet è facoltativo: serve per skimmer, cluster, schede OM, eQSL e remoto"],
+ s_win:"Windows 10 e 11, 64 bit",dl_inst:"Scarica l'installatore",q_h:"Cosa ti serve",
+ r:["Un PC con Windows 10 o 11 a 64 bit","L'audio della radio nel PC: il cavo USB della radio o una scheda audio","Per sintonizzare e trasmettere, il cavo CAT. Con Icom e Yaesu NXCW trova da solo porta e velocità","Internet è facoltativo: serve per skimmer, cluster, schede OM, eQSL e remoto"],
  ver_t:"Per controllare che il file sia integro, in PowerShell:",copia:"Copia il comando",copiato:"Copiato",
  n_h:"Novità",tutte:"Tutte le versioni su GitHub",made:"Fatto a Certaldo, in Toscana.",
  avv:"È una beta: controlla quello che leggi prima di usarlo nel log. In trasmissione resti tu il responsabile.",
- pubb:"pubblicata il",prec:"Versioni precedenti",err:"In questo momento GitHub non risponde. Le versioni le trovi tutte qui:",
- sha_dopo:"Il risultato deve essere uguale all'impronta nel file SHA256SUMS.txt della stessa versione.",altre:"Altri file e versioni"},
-en:{salta:"Skip to download",nav_f:"What it does",nav_r:"Remote",nav_s:"Download",nav_n:"What's new",nastro_aria:"Decoding example",
- h1:"Real CW, written down as you hear it.",
- sub:"NXCW listens to your radio and writes down the CW and RTTY of the whole band, one line per station. It follows the QSO you pick, recognises callsigns, fills in the log and transmits. And you have all of it on your phone too.",
+ pubb:"pubblicata il",err:"In questo momento GitHub non risponde. Le versioni le trovi tutte qui:"},
+en:{salta:"Skip to download",nav_f:"How it reads",nav_t:"Transmit",nav_r:"Remote",nav_s:"Download",nav_n:"What's new",nastro_aria:"Decoding example",
+ h1a:"The next step",h1b:"in CW decoding.",
+ sub:"NXCW does more than turn dits and dahs into letters: it listens to the band like a seasoned operator. It separates stations, knows who is calling and who is answering, recognises callsigns and confirms them with skimmers worldwide. Straight key, bug, QSB, pile-up: it writes it down as you hear it.",
  dl_win:"Download for Windows",win:"Windows 10 and 11, 64-bit",
- cap_tx:"A real QSO with SM5HQN at 18 wpm: reception on top, what you are sending below, radio and speed on the right. Misread letters stay visible: NXCW does not hide them.",
- f_h:"What it does, one thing at a time.",f_p:"Every image is a real screenshot, taken at the station during real QSOs.",
- v1c:"Receive",v1h:"Every over gets its own line, with who sent it.",
- v1l:["Straight key, bug or keyer, slow or fast; RTTY at 45.45, 50, 75 and 100 baud","Above every word, the Morse NXCW heard: you see where it is sure and where it is not","Callsigns in red, confirmed by RBN and PSK Reporter skimmers","CW slang stays slang: GL 73 TU EE does not turn into a callsign"],
- v2c:"Band and waterfall",v2h:"The whole band in front of you, without touching the dial.",
- v2l:["MULTI reads every station in the radio's passband at once, SINGLE follows just your QSO","The radio's scope moves where you look, sharp even far from the radio's frequency, and the radio stays put","With a mouse one click tunes the radio to the station; on the phone the first tap marks the spot, the second tunes"],
- v3c:"The QSO",v3h:"Who calls, who answers, and where they are.",
- v3l:["Phases light up as they happen: call, reports, name and QTH, 73","Name, QTH and photo of the other station from HamQTH","Map with both stations, the distance and the skimmers hearing them"],
- v4c:"Transmit and log",v4h:"When it's your turn, it sends with your radio.",
- v4l:["Type while sending: what you fix in time goes out fixed","Macros work as switches: a second click removes the wrong one","Power, SWR, voltage and the meter needle from the radio, even while sending","Icom and Yaesu connect on their own: no ports to choose, no radio menus","Log with ADIF, Excel and Cabrillo; QSO fields fill themselves"],
- v5c:"Cluster and eQSL",v5h:"The spot goes out by itself, and you know it really arrived.",
- v5l:["Cluster spots with new countries and bands for your log; one click and the radio is there","After every QSO the spot goes out by itself. It turns green only once it shows up on the network; if a node holds it back, NXCW sends it through another","A link opens DXWatch right on the DX you spotted","The eQSL goes out after every QSO; without internet it waits in a queue"],
- v6c:"Remote",v6h:"Your station in your pocket, even on 4G.",
- v6l:["From your phone or another PC you see, hear and send as if you were in the shack","No app and no VPN: scan a QR code once, then it stays as an icon","If the network drops, it reconnects by itself in a few seconds"],
+ p1:"Every station on the band, its own line",p2:"Who is calling, recognised and confirmed by skimmers",p3:"Above every word, the Morse it heard",p4:"Where the signal lands, right now",
+ cap:"Real screenshot, 16 December: SV9MBH on Crete calls CQ on 40 metres at 30 wpm, and NXCW follows him from the first call.",
+ m1:"It doesn't guess.",m2:"It listens, compares,",m3:"confirms.",
+ mp:"Every word carries the Morse NXCW actually heard: the brighter, the surer. <b>Callsigns</b> turn red only once the skimmer network confirms them. Slang stays slang: GL 73 TU EE never becomes a callsign. And what isn't certain, NXCW shows you instead of hiding it.",
+ a_h:"The whole band. One line per station.",a_p:"In MULTI, NXCW reads every signal in the radio's passband at once and gives each its own line, with pitch, speed and callsign as soon as it hears it. Move the scope wherever you like and the radio stays put; one click and you're on the station.",
+ b_h:"It understands the QSO, not just the letters.",b_p:"Call, reports, name and QTH, 73: the phases light up as they happen. Alongside, the other station's name, town and flag from HamQTH. Below, the overs in order, each with who sent it. Callsigns turn red only once the skimmer network has really heard them.",
+ c_h:"You know where the signal lands.",c_p:"The map shows both stations, the distance and the skimmers hearing them right now, with the propagation lobe estimated from spots. You know whether the other station can hear you before you even reply.",
+ t_h:"Then it's your turn.",t_p:"When you answer, NXCW sends with your radio. Type while the CW goes out, and what you fix in time goes out fixed.",
+ pt:[["Macros as switches","One click turns it on, a second removes it: the wrong macro disappears without manual deleting."],["The radio in view","Power, SWR, voltage and the meter needle from the radio, even while sending."],["Icom and Yaesu, by themselves","NXCW finds port and speed: nothing to choose, no radio menus."],["The log writes itself","Callsign, reports, name and QTH from the QSO. ADIF, Excel and Cabrillo."]],
+ r_h:"Wherever you are.",
+ tr:[["Your station in your pocket","From your phone or another PC you see, hear and send as in the shack, even on 4G. No app, no VPN: scan a QR code once, then it stays as an icon."],["The spot goes out by itself, and really arrives","After every QSO the spot goes to the cluster and turns green only once it shows up on the network; if a node holds it back, NXCW sends it through another. The eQSL goes out by itself."],["RTTY too","45.45, 50, 75 and 100 baud, with the same over-by-over transcript and the same log."]],
  s_h:"Download NXCW",s_p:"One installer with everything inside: nothing else to fetch, it installs even offline. NXCW offers updates by itself.",
- s_win:"Windows 10 and 11, 64-bit",dl_inst:"Download the installer",
- r_h:"What you need",r:["A PC with 64-bit Windows 10 or 11","The radio's audio into the PC: the radio's USB cable or a sound card","To tune and transmit, the CAT cable. With Icom and Yaesu NXCW finds port and speed by itself","Internet is optional: for skimmers, cluster, OM cards, eQSL and remote"],
+ s_win:"Windows 10 and 11, 64-bit",dl_inst:"Download the installer",q_h:"What you need",
+ r:["A PC with 64-bit Windows 10 or 11","The radio's audio into the PC: the radio's USB cable or a sound card","To tune and transmit, the CAT cable. With Icom and Yaesu NXCW finds port and speed by itself","Internet is optional: for skimmers, cluster, OM cards, eQSL and remote"],
  ver_t:"To check the file is intact, in PowerShell:",copia:"Copy the command",copiato:"Copied",
  n_h:"What's new",tutte:"All versions on GitHub",made:"Made in Certaldo, Tuscany.",
  avv:"This is a beta: check what you read before logging it. When transmitting, you remain responsible.",
- pubb:"released",prec:"Earlier versions",err:"GitHub is not answering right now. All versions are here:",
- sha_dopo:"The result must match the fingerprint in SHA256SUMS.txt of the same version.",altre:"Other files and versions"}};
+ pubb:"released",err:"GitHub is not answering right now. All versions are here:"}};
 
 let L=(()=>{try{const s=localStorage.getItem("nxcw_lang");if(s)return s}catch(e){}return(navigator.language||"it").toLowerCase().startsWith("it")?"it":"en"})();
 const t=k=>(T[L][k]??T.it[k]??k);
@@ -384,9 +407,11 @@ function lingua(l){L=l;try{localStorage.setItem("nxcw_lang",l)}catch(e){}documen
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
   document.querySelectorAll(".lingua button").forEach(b=>{b.classList.toggle("on",b.dataset.l===l);b.setAttribute("aria-pressed",b.dataset.l===l)});
-  for(const k of["v1l","v2l","v3l","v4l","v5l","v6l"])$(k).innerHTML=T[L][k].map(x=>"<li>"+esc(x)+"</li>").join("");
+  $("mp").innerHTML=T[L].mp;   // testo nostro, con un solo <b>
+  $("punti3").innerHTML=T[L].pt.map(x=>"<div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>").join("");
+  $("tre").innerHTML=T[L].tr.map(x=>'<div class="voce"><h3>'+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>").join("");
   $("req").innerHTML=T[L].r.map(x=>"<li>"+esc(x)+"</li>").join("");
-  document.title=l==="it"?"NXCW, decoder CW e RTTY per radioamatori":"NXCW, CW and RTTY decoder for radio amateurs";
+  document.title=l==="it"?"NXCW, il prossimo passo della decodifica CW":"NXCW, the next step in CW decoding";
   if(DATI)disegna(DATI);else base()}
 document.querySelectorAll(".lingua button").forEach(b=>b.onclick=()=>lingua(b.dataset.l));
 
