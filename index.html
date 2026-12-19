@@ -170,6 +170,11 @@ p{margin:0 0 1em;max-width:62ch}
 .pacco .ver{font:500 15px var(--mono);color:var(--ambra);margin-bottom:6px}
 .pacco h3{font-size:24px;font-stretch:112%;margin-bottom:6px}
 .pacco .det{color:var(--grigio);font-size:15px;margin:0 0 20px}
+.manuale{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;border:1px solid var(--bordo);border-radius:10px;color:var(--testo);text-decoration:none;font-weight:700;font-stretch:108%;font-size:17px;width:fit-content}
+.manuale:hover{border-color:var(--acqua);text-decoration:none}
+.manuale svg{color:var(--acqua);flex:none}
+.manuale small{display:block;font:400 14px var(--sans);color:var(--grigio)}
+.nascosto{display:none!important}
 .file{list-style:none;margin:22px 0 0;padding:0;font-size:15px}
 .file li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--riga)}
 .file li span{color:var(--grigio);font-family:var(--mono);font-size:13px;white-space:nowrap}
@@ -220,6 +225,7 @@ footer .firma{font-family:var(--mono);color:var(--testo)}
     <a href="#tx" data-t="nav_t">Trasmissione</a>
     <a href="#remoto" data-t="nav_r">Remoto</a>
     <a href="#scarica" data-t="nav_s">Scarica</a>
+    <a href="#" id="navman" class="nascosto" data-t="nav_m" target="_blank" rel="noopener">Manuale</a>
   </nav>
   <div class="lingua" role="group" aria-label="Lingua"><button data-l="it">IT</button><button data-l="en">EN</button></div>
 </header>
@@ -313,6 +319,7 @@ footer .firma{font-family:var(--mono);color:var(--testo)}
           <h3 data-t="s_win">Windows 10 e 11, 64 bit</h3>
           <p class="det" id="det"></p>
           <a class="scarica" id="btn2" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg><span data-t="dl_inst">Scarica l'installatore</span></a>
+          <a class="manuale nascosto" id="btnman" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5A1.5 1.5 0 0 0 5.5 22H20v-3"/><path d="M8 7h8M8 11h6"/></svg><span><span data-t="dl_man">Manuale di installazione e d'uso</span><small id="btnmanv">PDF</small></span></a>
           <ul class="file" id="file"></ul>
         </div>
         <div id="err"></div>
@@ -355,7 +362,7 @@ function repo(){if(q.get("repo"))return q.get("repo");if(REPO)return REPO;
   const h=location.hostname.match(/^([^.]+)\.github\.io$/i);if(h){const p=location.pathname.split("/").filter(Boolean)[0];return h[1]+"/"+(p||(h[1]+".github.io"))}return""}
 const R=repo(),GH=R?"https://github.com/"+R:"https://github.com";
 const T={
-it:{salta:"Vai al download",nav_f:"Come legge",nav_t:"Trasmissione",nav_r:"Remoto",nav_s:"Scarica",nav_n:"Novità",nastro_aria:"Esempio di decodifica",
+it:{salta:"Vai al download",nav_f:"Come legge",nav_t:"Trasmissione",nav_r:"Remoto",nav_s:"Scarica",nav_m:"Manuale",dl_man:"Manuale di installazione e d'uso",man_det:"PDF, in italiano",nav_n:"Novità",nastro_aria:"Esempio di decodifica",
  h1a:"Il prossimo passo",h1b:"della decodifica CW.",
  sub:"NXCW non si limita a trasformare punti e linee in lettere: ascolta la banda come un operatore esperto. Separa le stazioni, capisce chi chiama e chi risponde, riconosce i nominativi e li conferma con gli skimmer di tutto il mondo. Il tasto verticale, il bug, il QSB, il pile-up: te lo scrive mentre lo ascolti.",
  dl_win:"Scarica per Windows",win:"Windows 10 e 11, 64 bit",
@@ -377,7 +384,7 @@ it:{salta:"Vai al download",nav_f:"Come legge",nav_t:"Trasmissione",nav_r:"Remot
  n_h:"Novità",tutte:"Tutte le versioni su GitHub",made:"Fatto a Certaldo, in Toscana.",
  avv:"È una beta: controlla quello che leggi prima di usarlo nel log. In trasmissione resti tu il responsabile.",
  pubb:"pubblicata il",err:"In questo momento GitHub non risponde. Le versioni le trovi tutte qui:"},
-en:{salta:"Skip to download",nav_f:"How it reads",nav_t:"Transmit",nav_r:"Remote",nav_s:"Download",nav_n:"What's new",nastro_aria:"Decoding example",
+en:{salta:"Skip to download",nav_f:"How it reads",nav_t:"Transmit",nav_r:"Remote",nav_s:"Download",nav_m:"Manual",dl_man:"Installation and user manual",man_det:"PDF, in Italian",nav_n:"What's new",nastro_aria:"Decoding example",
  h1a:"The next step",h1b:"in CW decoding.",
  sub:"NXCW does more than turn dits and dahs into letters: it listens to the band like a seasoned operator. It separates stations, knows who is calling and who is answering, recognises callsigns and confirms them with skimmers worldwide. Straight key, bug, QSB, pile-up: it writes it down as you hear it.",
  dl_win:"Download for Windows",win:"Windows 10 and 11, 64-bit",
@@ -491,9 +498,14 @@ function disegna(rel){DATI=rel;base();
   $("ver").textContent="NXCW "+v;
   $("det").textContent=t("pubb")+" "+data(ult.published_at)+(inst?", "+MB(inst.size):"");
   if(inst){$("btn1").href=inst.browser_download_url;$("btn2").href=inst.browser_download_url}
-  $("file").innerHTML=as.filter(a=>a!==inst).map(a=>'<li><a href="'+esc(a.browser_download_url)+'">'+esc(a.name)+"</a><span>"+MB(a.size)+"</span></li>").join("");
+  // il manuale: nella release piu' recente che ce l'ha (Gabriele 19/12: "integra nella pagina il download del manuale")
+  let man=null,manV="";for(const r of rel){const a=(r.assets||[]).find(x=>/manuale.*\.pdf$/i.test(x.name));if(a){man=a;manV=nomeVer(r);break}}
+  for(const id of["btnman","navman"])$(id).classList.toggle("nascosto",!man);
+  if(man){$("btnman").href=man.browser_download_url;$("navman").href=man.browser_download_url;
+    const mv=(man.name.match(/\d+\.\d+[.\w]*?(?=\.pdf$)/i)||[manV])[0];$("btnmanv").textContent=t("man_det")+(mv?", "+mv:"")+", "+MB(man.size)}
+  $("file").innerHTML=as.filter(a=>a!==inst&&a!==man).map(a=>'<li><a href="'+esc(a.browser_download_url)+'">'+esc(a.name)+"</a><span>"+MB(a.size)+"</span></li>").join("");
   $("cmdver").textContent='Get-FileHash "$env:USERPROFILE\\Downloads\\'+(inst?inst.name:"NXCW-"+v+"-setup.exe")+'" -Algorithm SHA256';
-  $("altro1").innerHTML=t("pubb")+" "+esc(data(ult.published_at))+'. <a href="#novita">'+esc(t("n_h"))+'</a>';
+  $("altro1").innerHTML=t("pubb")+" "+esc(data(ult.published_at))+'. <a href="#novita">'+esc(t("n_h"))+'</a>'+(man?' · <a href="'+esc(man.browser_download_url)+'" target="_blank" rel="noopener">'+esc(t("nav_m"))+" (PDF)</a>":"");
   const prime=rel.slice(0,1),dopo=rel.slice(1,8);
   const blocco=(r,aperto)=>'<'+(aperto?'div':'details')+' class="rel">'+(aperto?'':'<summary>')+'<header><b>NXCW '+esc(nomeVer(r))+'</b><time datetime="'+esc(r.published_at)+'">'+esc(data(r.published_at))+'</time></header>'+(aperto?'':'</summary>')+'<div class="corpo">'+md(corpo(r))+'</div></'+(aperto?'div':'details')+'>';
   $("rel").innerHTML=prime.map(r=>blocco(r,true)).join("")+dopo.map(r=>blocco(r,false)).join("")}
